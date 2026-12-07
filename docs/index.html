@@ -143,7 +143,7 @@ let rows = [], grp = '', q = '';
 // 쿠팡 화면과 같은 기준 단위로 보여준다 (10m당, 100ml당, 100g당)
 function per(r) {
   const up = Number(r.unit_price);
-  const base = { m: [10, '10m'], kg: [0.1, '100g'], L: [0.1, '100ml'], 매: [1, '1매'], 개: [1, '1개'], 롤: [1, '1롤'] }[r.unit] ?? [1, '1' + r.unit];
+  const base = { m: [10, '10m'], kg: [0.1, '100g'], L: [0.1, '100ml'], 매: [1, '1매'], 개: [1, '1개'], 롤: [1, '1롤'], 봉: [1, '1봉'] }[r.unit] ?? [1, '1' + r.unit];
   let [mul, label] = base;
   if (r.unit === '매' && up < 1) { mul = 10; label = '10매'; }
   return { v: up * mul, label };
