@@ -78,7 +78,7 @@ function page(g, groups) {
 <header><div class="wrap"><a class="brand" href="${SITE}"><img src="${SITE}emoji/shopping_cart.png" alt=""><span class="word">어디싸지</span></a>
 <h1>${esc(title(g))} ${p0.label}당 최저가 TOP${g.items.length}</h1><p class="lede">${today} 기준 · 쿠팡 인기 ${title(g)} ${g.compared}개 비교 · 하루 4번 갱신</p></div></header>
 <main class="wrap">
-<p class="sum">지금 ${p0.label}당 제일 싼 ${esc(title(g))}${eunNeun(title(g))} <b>${esc(g.items[0].brand ?? g.items[0].name.split(/[ ,]/)[0])} ${won(p0.v)}</b>예요. ${esc(gap)}</p>
+<p class="sum">지금 ${p0.label}당 제일 싼 ${esc(title(g))}${eunNeun(title(g))} <b>${esc(g.items[0].brand ?? g.items[0].name.split(/[ ,]/)[0])} ${won(p0.v)}</b>이에요. ${esc(gap)}</p>
 <ol>${list}</ol>
 <h2>이렇게 계산했어요</h2><ul class="how">
 <li>쿠팡 검색 상위(많이 팔리는) ${esc(g.keyword)} 중에서, 상품명에 용량·개수가 적힌 것만 골라 ${p0.label}당 가격으로 나눴어요.</li>
