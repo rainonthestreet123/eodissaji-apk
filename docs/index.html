@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>어디싸지 · 생필품 단위가 최저가 (휴지·물티슈·세제·기저귀)</title>
+<meta name="description" content="쿠팡 인기 생필품을 1m당·1매당·100ml당 가격으로 다시 계산했어요. 품목마다 지금 제일 싼 것 하나만 보여줍니다. 매시간 갱신.">
+<meta property="og:title" content="어디싸지 · 생필품 단위가 최저가">
+<meta property="og:description" content="같은 30롤이어도 1m당 가격은 2배 차이. 품목마다 지금 제일 싼 것 하나만.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14161A">
+<link rel="icon" href="emoji/shopping_cart.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<style>
+  :root {
+    --shelf: #F3F5F9; --tag: #fff; --rule: #DFE4EC; --ink: #1B1D21; --ink2: #4D525A; --sub: #646B76;
+    --rail: #14161A; --railSub: #A3A9B2; --sticker: #FFE14D; --stickerEdge: #D9C66A; --good: #0F7A52;
+    --r-card: 16px; --r-chip: 10px;
+    --shadow: 0 4px 14px rgba(16, 24, 40, .06);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--shelf); color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 15px; line-height: 1.5; word-break: keep-all;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+
+  header.rail { background: var(--rail); color: #fff; padding: 14px 0 22px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand img { width: 30px; height: 30px; }
+  .word { font-family: "Black Han Sans", sans-serif; font-size: 26px; letter-spacing: .5px; line-height: 1; }
+  .lede { margin: 18px 0 6px; font-size: 21px; font-weight: 700; line-height: 1.38; letter-spacing: -.3px; }
+  .lede mark { background: var(--sticker); color: var(--ink); padding: 0 5px; border-radius: 4px; }
+  .lede-sub { margin: 0; color: var(--railSub); font-size: 14px; }
+
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--shelf); padding: 12px 0 10px; border-bottom: 1px solid var(--rule); }
+  .search { display: flex; align-items: center; gap: 8px; background: var(--tag); border: 1px solid var(--rule); border-radius: var(--r-chip); padding: 0 12px; height: 44px; }
+  .search svg { flex: none; color: var(--sub); }
+  .search input { border: 0; outline: 0; flex: 1; font: inherit; font-size: 16px; background: transparent; color: var(--ink); min-width: 0; }
+  .chips { display: flex; gap: 6px; overflow-x: auto; margin-top: 10px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; border: 1px solid var(--rule); background: var(--tag); border-radius: 999px; padding: 6px 12px 6px 8px;
+          font: inherit; font-size: 14px; font-weight: 600; color: var(--ink2); display: inline-flex; align-items: center; gap: 5px; cursor: pointer; min-height: 36px; }
+  .chip img { width: 20px; height: 20px; }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  .meta { color: var(--sub); font-size: 13px; margin: 14px 0 4px; display: flex; justify-content: space-between; gap: 8px; }
+  section.grp h2 { display: flex; align-items: center; gap: 8px; font-size: 17px; margin: 22px 0 10px; letter-spacing: -.2px; }
+  section.grp h2 img { width: 26px; height: 26px; }
+
+  .card { background: var(--tag); border: 1px solid var(--rule); border-radius: var(--r-card); box-shadow: var(--shadow);
+          padding: 14px; margin-bottom: 10px; display: grid; grid-template-columns: 72px 1fr; gap: 12px; }
+  .thumb { width: 72px; height: 72px; border-radius: 12px; border: 1px solid var(--rule); background: #fff; object-fit: contain; }
+  .top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .kw { font-weight: 800; font-size: 16px; letter-spacing: -.2px; }
+  .badge { font-size: 12px; font-weight: 600; border: 1px solid var(--rule); border-radius: 6px; padding: 1px 6px; color: var(--ink2); background: var(--shelf); }
+  .name { margin: 3px 0 8px; color: var(--sub); font-size: 13px; line-height: 1.4;
+          display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .unitp { background: var(--sticker); border: 1px solid var(--stickerEdge); border-radius: 8px; padding: 2px 8px;
+           font-family: "Black Han Sans", sans-serif; font-size: 20px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .unitp small { font-family: "Pretendard Variable", Pretendard, sans-serif; font-weight: 700; font-size: 13px; margin-right: 3px; }
+  .total { font-size: 14px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+  .facts { margin: 6px 0 0; font-size: 12.5px; color: var(--sub); }
+  .alt { margin: 8px 0 0; font-size: 13px; color: var(--ink2); background: var(--shelf); border-radius: 8px; padding: 6px 9px; }
+  .alt b { color: var(--ink); }
+  .go { grid-column: 1 / -1; display: flex; justify-content: center; align-items: center; gap: 6px; height: 44px; border-radius: 12px;
+        background: var(--ink); color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; }
+  .go:active { opacity: .85; }
+  .empty, .err { text-align: center; color: var(--sub); padding: 40px 0; }
+  .skel { height: 168px; border-radius: var(--r-card); background: linear-gradient(90deg, #e9ecf2 25%, #f4f6f9 50%, #e9ecf2 75%);
+          background-size: 200% 100%; animation: sh 1.2s infinite; margin-bottom: 10px; }
+  @keyframes sh { to { background-position: -200% 0; } }
+  @media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
+
+  footer { color: var(--sub); font-size: 12.5px; padding: 28px 0 40px; line-height: 1.6; }
+  footer p { margin: 0 0 8px; }
+  .how { background: var(--tag); border: 1px solid var(--rule); border-radius: var(--r-card); padding: 14px 16px; margin: 28px 0 0; font-size: 14px; color: var(--ink2); }
+  .how h3 { margin: 0 0 6px; font-size: 15px; color: var(--ink); }
+  .how ul { margin: 0; padding-left: 18px; }
+  :focus-visible { outline: 3px solid #3b6fd8; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header class="rail">
+  <div class="wrap">
+    <div class="brand"><img src="emoji/shopping_cart.png" alt=""><span class="word">어디싸지</span></div>
+    <p class="lede">같은 30롤인데 <mark>1m당</mark> 가격은 2배 차이.<br>품목마다 지금 제일 싼 것 하나만.</p>
+    <p class="lede-sub">쿠팡 인기상품을 1m·1매·100ml당 가격으로 다시 계산해요</p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M229.66 218.34l-50.07-50.06a88.11 88.11 0 1 0-11.31 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32ZM40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72Z"/></svg>
+      <input id="q" type="search" placeholder="휴지, 물티슈, 기저귀…" autocomplete="off" aria-label="품목 찾기">
+    </label>
+    <div class="chips" id="chips" role="group" aria-label="품목군"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="meta"><span id="count"></span><span id="fresh"></span></div>
+  <div id="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+
+  <div class="how">
+    <h3>이렇게 골라요</h3>
+    <ul>
+      <li>쿠팡 검색 상위(많이 팔리는) 상품만 비교해요.</li>
+      <li>같은 단위·같은 사이즈끼리 3개 이상 모일 때만 보여줘요. (기저귀 4단계는 4단계끼리)</li>
+      <li>증정품은 빼고, 옵션(1개/3개)은 단위가가 제일 싼 묶음 기준이에요.</li>
+      <li>제일 싼 게 낯선 브랜드면, 아는 브랜드로 사면 얼마 더인지 같이 적어요.</li>
+    </ul>
+  </div>
+</main>
+
+<footer class="wrap">
+  <p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  <p>가격은 수집 시점 기준이며 쿠팡에서 바뀔 수 있어요. 구매 전 쿠팡 화면의 옵션과 가격을 확인해 주세요.</p>
+  <p>그림: Microsoft Fluent Emoji (MIT License) · 글꼴: Pretendard, Black Han Sans (OFL) · 리파이너리</p>
+</footer>
+
+<script>
+const API = 'https://cusemssoqicnpifefrxg.supabase.co/functions/v1/eodissaji-api';
+const GROUPS = [
+  ['', '전체', 'shopping_cart'], ['휴지', '휴지', 'roll_of_paper'], ['육아·물티슈', '육아·물티슈', 'baby_bottle'],
+  ['세제', '세제', 'bubbles'], ['욕실', '욕실', 'lotion_bottle'], ['주방·생활', '주방·생활', 'sponge'],
+  ['식품', '식품', 'cooked_rice'], ['반려', '반려', 'dog_face'],
+];
+const ART = Object.fromEntries(GROUPS.map(([k, , a]) => [k, a]));
+const SYN = { 휴지: '화장지', 두루마리: '화장지', 키친타월: '키친타올', 물: '생수', 햇반: '즉석밥', 배변패드: '강아지 배변패드', 랩: '비닐랩', 호일: '쿠킹호일' };
+
+let rows = [], grp = '', q = '';
+
+// 쿠팡 화면과 같은 기준 단위로 보여준다 (10m당, 100ml당, 100g당)
+function per(r) {
+  const up = Number(r.unit_price);
+  const base = { m: [10, '10m'], kg: [0.1, '100g'], L: [0.1, '100ml'], 매: [1, '1매'], 개: [1, '1개'], 롤: [1, '1롤'] }[r.unit] ?? [1, '1' + r.unit];
+  let [mul, label] = base;
+  if (r.unit === '매' && up < 1) { mul = 10; label = '10매'; }
+  return { v: up * mul, label };
+}
+const won = (v) => (v < 10 ? v.toFixed(1) : Math.round(v).toLocaleString('ko-KR')) + '원';
+function ago(iso) {
+  const h = Math.max(0, Math.round((Date.now() - new Date(iso)) / 36e5));
+  return h < 1 ? '방금' : h < 24 ? `${h}시간 전` : `${Math.round(h / 24)}일 전`;
+}
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function card(r) {
+  const p = per(r);
+  const title = r.keyword + (r.variant ? ` · ${r.variant}` : '');
+  const facts = [`쿠팡 인기 ${r.compared}개 중 최저`, r.is_rocket ? '로켓배송' : null, `${ago(r.collected_at)} 가격`].filter(Boolean).join(' · ');
+  let alt = '';
+  if (r.alt && r.alt.pct > 0 && r.alt.pct <= 100) {
+    const ap = per({ unit: r.unit, unit_price: r.alt.unit_price });
+    alt = `<p class="alt">아는 브랜드 <b>${esc(r.alt.brand)}</b>로 사면 ${ap.label}당 ${won(ap.v - p.v)} 더 (${r.alt.pct}%)</p>`;
+  }
+  return `<article class="card">
+    <img class="thumb" src="${esc(r.image_url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">
+    <div>
+      <div class="top"><span class="kw">${esc(title)}</span>${r.brand ? `<span class="badge">${esc(r.brand)}</span>` : ''}</div>
+      <p class="name">${esc(r.name)}</p>
+      <div class="price"><span class="unitp"><small>${p.label}당</small>${won(p.v)}</span><span class="total">${Number(r.price).toLocaleString('ko-KR')}원</span></div>
+      <p class="facts">${facts}</p>${alt}
+    </div>
+    <a class="go" href="${esc(r.affiliate_url)}" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
+  </article>`;
+}
+
+function render() {
+  const list = document.getElementById('list');
+  const needle = (SYN[q] ?? q).replace(/\s/g, '');
+  const shown = rows.filter((r) => (!grp || r.grp === grp) &&
+    (!needle || (r.keyword + (r.variant ?? '') + r.name + (r.brand ?? '')).replace(/\s/g, '').includes(needle)));
+  document.getElementById('count').textContent = rows.length ? `${new Set(shown.map((r) => r.keyword)).size}개 품목` : '';
+  if (!shown.length) { list.innerHTML = `<p class="empty">${q ? `'${esc(q)}'은(는) 아직 비교할 만큼 모이지 않았어요.` : '이 품목군은 아직 모으는 중이에요.'}</p>`; return; }
+  const order = GROUPS.map(([k]) => k).filter(Boolean);
+  list.innerHTML = order.filter((g) => shown.some((r) => r.grp === g)).map((g) =>
+    `<section class="grp"><h2><img src="emoji/${ART[g]}.png" alt="">${esc(g)}</h2>${shown.filter((r) => r.grp === g).map(card).join('')}</section>`).join('');
+}
+
+function chips() {
+  document.getElementById('chips').innerHTML = GROUPS.map(([k, label, a]) =>
+    `<button class="chip" data-g="${k}" aria-pressed="${k === grp}"><img src="emoji/${a}.png" alt="">${label}</button>`).join('');
+}
+document.getElementById('chips').addEventListener('click', (e) => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  grp = b.dataset.g; chips(); render();
+});
+document.getElementById('q').addEventListener('input', (e) => { q = e.target.value.trim(); render(); });
+
+async function load() {
+  try {
+    const r = await fetch(API + '/cheapest');
+    if (!r.ok) throw new Error(r.status);
+    rows = await r.json();
+    const latest = rows.reduce((a, r) => (r.collected_at > a ? r.collected_at : a), '');
+    document.getElementById('fresh').textContent = latest ? `최근 갱신 ${ago(latest)} · 매시간` : '';
+    render();
+  } catch {
+    document.getElementById('list').innerHTML = '<p class="err">가격을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p>';
+  }
+}
+chips(); load();
+</script>
+</body>
+</html>
