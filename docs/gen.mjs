@@ -10,6 +10,21 @@ const SITE = "https://rainonthestreet123.github.io/eodissaji-apk/";
 const ORDER = ["휴지", "육아·물티슈", "세제", "욕실", "주방·생활", "식품", "반려"];
 const ART = { 휴지: "roll_of_paper", "육아·물티슈": "baby_bottle", 세제: "bubbles", 욕실: "lotion_bottle", "주방·생활": "sponge", 식품: "cooked_rice", 반려: "dog_face" };
 
+// 사람들이 '추천·대용량'으로 찾는 품목(검색광고 키워드도구 기준) -> 제목을 '추천 · 대용량 가성비 순위'로
+const RECO = new Set(["세탁세제", "캡슐세제", "주방세제", "섬유유연제", "식기세척기 세제", "아기 세제", "고양이 모래", "고양이 두부모래",
+  "고양이 벤토나이트 모래", "강아지 배변패드", "강아지 사료", "고양이 사료", "샴푸", "바디워시", "치약", "키친타올", "미용티슈"]);
+// 사람들이 규격으로 찾는 말 -> 품목 안에서 상품명으로 다시 걸러 따로 페이지를 만든다 (3개 이상일 때만)
+const SPEC = [
+  { base: "화장지", label: "휴지 30롤", re: /30롤|30개입/ },
+  { base: "화장지", label: "3겹 화장지", re: /3겹/ },
+  { base: "생수", label: "생수 2L", re: /(^|[^0-9.])2\s?(L|리터)/i },
+  { base: "생수", label: "생수 500ml", re: /500\s?m[lL]/ },
+  { base: "생수", label: "삼다수", re: /삼다수/ },
+  { base: "물티슈", label: "물티슈 대용량", re: /(\d{2,})(팩|개)/ },
+  { base: "쌀", label: "쌀 10kg", re: /10\s?kg/i },
+  { base: "쌀", label: "쌀 20kg", re: /20\s?kg/i },
+];
+
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const per = (unit, up) => {
   const base = { m: [10, "10m"], kg: [0.1, "100g"], L: [0.1, "100ml"], 매: [1, "1매"], 개: [1, "1개"], 롤: [1, "1롤"], 봉: [1, "1봉"] }[unit] ?? [1, "1" + unit];
@@ -18,10 +33,10 @@ const per = (unit, up) => {
   return { v: Number(up) * mul, label };
 };
 const won = (v) => (v < 10 ? v.toFixed(1) : Math.round(v).toLocaleString("ko-KR")) + "원";
-const slug = (g) => (g.keyword + (g.variant ? " " + g.variant : "")).trim().replace(/\s+/g, "-");
+const slug = (g) => (g.spec ?? g.keyword + (g.variant ? " " + g.variant : "")).trim().replace(/\s+/g, "-");
 // 받침 있으면 '은', 없으면 '는'
 const eunNeun = (w) => { const c = w.charCodeAt(w.length - 1); return c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 ? "은" : "는"; };
-const title = (g) => g.keyword + (g.variant ? " " + g.variant : "");
+const title = (g) => g.spec ?? g.keyword + (g.variant ? " " + g.variant : "");
 const kst = new Date(Date.now() + 9 * 3600e3);
 const today = `${kst.getUTCMonth() + 1}월 ${kst.getUTCDate()}일`;
 const iso = kst.toISOString().slice(0, 10);
@@ -56,7 +71,11 @@ const FOOT = `<footer class="wrap"><p>이 페이지는 쿠팡 파트너스 활�
 
 function page(g, groups) {
   const p0 = per(g.unit, g.items[0].unit_price);
-  const t = `${title(g)} 최저가 · ${p0.label}당 가격 비교 TOP${g.items.length} (${today}) | 어디싸지`;
+  const reco = RECO.has(g.keyword) && !g.spec;
+  const t = reco
+    ? `${title(g)} 추천 · 대용량 가성비 순위 (${p0.label}당, ${today}) | 어디싸지`
+    : `${title(g)} 최저가 · ${p0.label}당 가격 순위 TOP${g.items.length} (${today}) | 어디싸지`;
+  const h1 = reco ? `${title(g)} 추천 · ${p0.label}당 가성비 순위` : `${title(g)} 최저가 · ${p0.label}당 TOP${g.items.length}`;
   const d = `${today} 기준 쿠팡 인기 ${title(g)} ${g.compared}개를 ${p0.label}당 가격으로 비교했어요. 1위 ${g.items[0].name} ${p0.label}당 ${won(p0.v)}.`;
   const path = `p/${encodeURIComponent(slug(g))}/`;
   const list = g.items.map((r, i) => {
@@ -76,11 +95,12 @@ function page(g, groups) {
   const gap = g.items.length > 1 ? `같은 ${title(g)}인데 ${g.items.length}위는 ${p0.label}당 ${won(last.v)}로, 1위보다 ${Math.round((last.v / p0.v - 1) * 100)}% 비싸요.` : "";
   return { path, html: `${HEAD(t, d, path)}
 <header><div class="wrap"><a class="brand" href="${SITE}"><img src="${SITE}emoji/shopping_cart.png" alt=""><span class="word">어디싸지</span></a>
-<h1>${esc(title(g))} ${p0.label}당 최저가 TOP${g.items.length}</h1><p class="lede">${today} 기준 · 쿠팡 인기 ${title(g)} ${g.compared}개 비교 · 하루 4번 갱신</p></div></header>
+<h1>${esc(h1)}</h1><p class="lede">${today} 기준 · 쿠팡 인기 ${title(g)} ${g.compared}개 비교 · 하루 4번 갱신</p></div></header>
 <main class="wrap">
 <p class="sum">지금 ${p0.label}당 제일 싼 ${esc(title(g))}${eunNeun(title(g))} <b>${esc(g.items[0].brand ?? g.items[0].name.split(/[ ,]/)[0])} ${won(p0.v)}</b>이에요. ${esc(gap)}</p>
 <ol>${list}</ol>
 <h2>이렇게 계산했어요</h2><ul class="how">
+${reco ? `<li>광고·후기 대신 숫자로 골랐어요. 대용량일수록 싸다는 말이 맞는지, ${p0.label}당 가격으로 직접 비교했어요.</li>` : ""}
 <li>쿠팡 검색 상위(많이 팔리는) ${esc(g.keyword)} 중에서, 상품명에 용량·개수가 적힌 것만 골라 ${p0.label}당 가격으로 나눴어요.</li>
 <li>${g.variant ? `${esc(g.variant)}끼리만 비교했어요. ` : ""}증정품은 빼고, 1개·3개 같은 옵션은 단위가가 제일 싼 묶음 기준이에요.</li>
 <li>개수가 애매하거나 가격이 들쭉날쭉한 상품은 자동으로 뺐어요.</li></ul>
@@ -97,6 +117,13 @@ const data = process.env.RANKING_FILE ? JSON.parse(readFileSync(process.env.RANK
 })();
 const groups = data.filter((g) => g.items?.length >= 3)
   .sort((a, b) => ORDER.indexOf(a.grp) - ORDER.indexOf(b.grp) || title(a).localeCompare(title(b), "ko", { numeric: true }));
+
+for (const sp of SPEC) {
+  const src = data.find((g) => g.keyword === sp.base && !g.variant);
+  const items = src ? src.items.filter((r) => sp.re.test(r.name)) : [];
+  if (items.length >= 3) groups.push({ ...src, spec: sp.label, compared: items.length, items });
+}
+for (const g of groups) g.items = g.items.slice(0, 10);
 
 const urls = [SITE];
 for (const g of groups) {
