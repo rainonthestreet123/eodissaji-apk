@@ -92,7 +92,7 @@ function page(g, groups) {
     itemListElement: g.items.map((r, i) => ({ "@type": "ListItem", position: i + 1, name: r.name })) };
   const second = g.items[1] ? per(g.unit, g.items[1].unit_price) : null;
   const last = per(g.unit, g.items[g.items.length - 1].unit_price);
-  const gap = g.items.length > 1 ? `같은 ${title(g)}인데 ${g.items.length}위는 ${p0.label}당 ${won(last.v)}로, 1위보다 ${Math.round((last.v / p0.v - 1) * 100)}% 비싸요.` : "";
+  const gap = g.items.length > 1 ? `같은 ${title(g)}인데 ${g.items.length}위는 ${p0.label}당 ${won(last.v)}으로, 1위보다 ${Math.round((last.v / p0.v - 1) * 100)}% 비싸요.` : "";
   return { path, html: `${HEAD(t, d, path)}
 <header><div class="wrap"><a class="brand" href="${SITE}"><img src="${SITE}emoji/shopping_cart.png" alt=""><span class="word">어디싸지</span></a>
 <h1>${esc(h1)}</h1><p class="lede">${today} 기준 · 쿠팡 인기 ${title(g)} ${g.compared}개 비교 · 하루 4번 갱신</p></div></header>
