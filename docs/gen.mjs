@@ -7,6 +7,11 @@ import { join } from "node:path";
 const OUT = process.argv[2] ?? "docs";
 const API = "https://cusemssoqicnpifefrxg.supabase.co/functions/v1/eodissaji-api";
 const SITE = "https://rainonthestreet123.github.io/eodissaji-apk/";
+// 앱 설치 링크. 비어 있으면 버튼을 안 그린다 → 플레이스토어에 올라가는 날 이 값만 넣으면 모든 페이지에 버튼이 생긴다
+const APP_URL = "";
+const appBox = (cls) => APP_URL
+  ? `<p class="${cls}">휴지·세제처럼 다시 사는 건 떨어질 때쯤, 쌀 때만 알려드려요.<br><a class="go" href="${APP_URL}" rel="noopener">어디싸지 앱으로 알림 받기 →</a></p>`
+  : "";
 const ORDER = ["휴지", "육아·물티슈", "세제", "욕실", "주방·생활", "식품", "반려"];
 const ART = { 휴지: "roll_of_paper", "육아·물티슈": "baby_bottle", 세제: "bubbles", 욕실: "lotion_bottle", "주방·생활": "sponge", 식품: "cooked_rice", 반려: "dog_face" };
 
@@ -99,6 +104,7 @@ function page(g, groups) {
 <main class="wrap">
 <p class="sum">지금 ${p0.label}당 제일 싼 ${esc(title(g))}${eunNeun(title(g))} <b>${esc(g.items[0].brand ?? g.items[0].name.split(/[ ,]/)[0])} ${won(p0.v)}</b>이에요. ${esc(gap)}</p>
 <ol>${list}</ol>
+${appBox("sum")}
 <h2>이렇게 계산했어요</h2><ul class="how">
 ${reco ? `<li>광고·후기 대신 숫자로 골랐어요. 대용량일수록 싸다는 말이 맞는지, ${p0.label}당 가격으로 직접 비교했어요.</li>` : ""}
 <li>쿠팡 검색 상위(많이 팔리는) ${esc(g.keyword)} 중에서, 상품명에 용량·개수가 적힌 것만 골라 ${p0.label}당 가격으로 나눴어요.</li>
@@ -146,6 +152,6 @@ if (existsSync(idx)) {
   const links = ORDER.filter((grp) => groups.some((g) => g.grp === grp)).map((grp) =>
     `<p><img src="emoji/${ART[grp]}.png" alt="" width="18" height="18"> <b>${esc(grp)}</b> ` +
     groups.filter((g) => g.grp === grp).map((g) => `<a href="p/${encodeURIComponent(slug(g))}/">${esc(title(g))} 최저가</a>`).join(" · ") + "</p>").join("\n");
-  writeFileSync(idx, readFileSync(idx, "utf8").replace("<!--PAGES-->", links));
+  writeFileSync(idx, readFileSync(idx, "utf8").replace("<!--PAGES-->", links).replace("<!--APP-->", appBox("app")));
 }
 console.log(`pages: ${groups.length}`);
