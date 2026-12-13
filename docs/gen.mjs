@@ -154,4 +154,9 @@ if (existsSync(idx)) {
     groups.filter((g) => g.grp === grp).map((g) => `<a href="p/${encodeURIComponent(slug(g))}/">${esc(title(g))} 최저가</a>`).join(" · ") + "</p>").join("\n");
   writeFileSync(idx, readFileSync(idx, "utf8").replace("<!--PAGES-->", links).replace("<!--APP-->", appBox("app")));
 }
+// 앱 공유 링크가 아직 페이지 없는 품목을 가리켜도 첫 화면으로 보낸다 (GitHub Pages는 없는 주소에 이 파일을 띄움)
+writeFileSync(join(OUT, "404.html"), `<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${SITE}">
+<title>어디싸지</title></head><body><a href="${SITE}">어디싸지 첫 화면으로</a></body></html>
+`);
 console.log(`pages: ${groups.length}`);
