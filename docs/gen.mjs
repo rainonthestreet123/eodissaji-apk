@@ -86,8 +86,8 @@ function page(g, groups) {
   const list = g.items.map((r, i) => {
     const p = per(g.unit, r.unit_price);
     return `<li class="it"><span class="rk">${i + 1}</span>
-<img class="th" src="${esc(r.image_url)}" alt="${esc(r.name)}" loading="lazy" referrerpolicy="no-referrer">
-<div><p class="nm">${r.brand ? `<span class="br">${esc(r.brand)}</span>` : ""}${esc(r.name)}</p>
+<a href="${esc(r.affiliate_url)}" target="_blank" rel="sponsored nofollow noopener"><img class="th" src="${esc(r.image_url)}" alt="${esc(r.name)}" loading="lazy" referrerpolicy="no-referrer"></a>
+<div><p class="nm"><a href="${esc(r.affiliate_url)}" target="_blank" rel="sponsored nofollow noopener" style="color:inherit;text-decoration:none">${r.brand ? `<span class="br">${esc(r.brand)}</span>` : ""}${esc(r.name)}</a></p>
 <span class="up">${p.label}당 ${won(p.v)}</span><span class="tot">${Number(r.price).toLocaleString("ko-KR")}원${r.is_rocket ? " · 로켓배송" : ""}</span><br>
 <a class="go" href="${esc(r.affiliate_url)}" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a></div></li>`;
   }).join("\n");
