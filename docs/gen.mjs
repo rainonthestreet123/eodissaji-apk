@@ -8,7 +8,7 @@ const OUT = process.argv[2] ?? "docs";
 const API = "https://cusemssoqicnpifefrxg.supabase.co/functions/v1/eodissaji-api";
 const SITE = "https://rainonthestreet123.github.io/eodissaji-apk/";
 // 앱 설치 링크. 비어 있으면 버튼을 안 그린다 → 플레이스토어에 올라가는 날 이 값만 넣으면 모든 페이지에 버튼이 생긴다
-const APP_URL = "";
+const APP_URL = "https://play.google.com/store/apps/details?id=kr.refinery.eodissaji";
 const appBox = (cls) => APP_URL
   ? `<p class="${cls}">휴지·세제처럼 다시 사는 건 떨어질 때쯤, 쌀 때만 알려드려요.<br><a class="go" href="${APP_URL}" rel="noopener">어디싸지 앱으로 알림 받기 →</a></p>`
   : "";
