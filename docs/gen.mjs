@@ -62,6 +62,18 @@ h2{font-size:17px;margin:26px 0 8px}.how{color:var(--ink2);font-size:14px}.how l
 .rel{display:flex;flex-wrap:wrap;gap:6px}.rel a{background:var(--tag);border:1px solid var(--rule);border-radius:999px;padding:5px 12px;font-size:14px;text-decoration:none}
 footer{color:var(--sub);font-size:12.5px;padding:24px 0 40px}footer p{margin:0 0 6px}`;
 
+// 앱으로 가는 길: 머리줄 버튼 + 아래 고정 줄 (아이폰은 앱이 없어 숨김)
+const GETCSS = `.brandrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.get{flex:none;background:var(--sticker);color:var(--ink);border:1px solid var(--stickerEdge);border-radius:10px;padding:7px 12px;font-size:14px;font-weight:700;text-decoration:none;line-height:1.2}
+.get:active,.dock .get:active{opacity:.85}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--rail);color:#fff;border-top:1px solid #2A2D33;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.dock .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dock p{margin:0;font-size:13.5px;line-height:1.4;color:#fff}
+body{padding-bottom:68px}.ios body{padding-bottom:0}.ios .dock,.ios .get{display:none}`;
+const IOS = `<script>if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.documentElement.classList.add("ios")</script>`;
+const GET = APP_URL ? `<a class="get" href="${APP_URL}" rel="noopener">앱 받기</a>` : "";
+const DOCK = APP_URL ? `<div class="dock"><div class="wrap"><p>다 떨어질 때쯤, 쌀 때만 알려드려요</p><a class="get" href="${APP_URL}" rel="noopener">앱 받기</a></div></div>` : "";
+
 const HEAD = (t, d, path) => `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(t)}</title>
 <meta name="description" content="${esc(d)}"><link rel="canonical" href="${SITE}${path}">
@@ -69,10 +81,10 @@ const HEAD = (t, d, path) => `<!DOCTYPE html><html lang="ko"><head><meta charset
 <meta name="theme-color" content="#14161A"><link rel="icon" href="${SITE}emoji/shopping_cart.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
-<style>${CSS}</style></head><body>`;
+<style>${CSS}${APP_URL ? GETCSS : ""}</style>${IOS}</head><body>`;
 const FOOT = `<footer class="wrap"><p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 <p>가격은 수집 시점 기준이며 쿠팡에서 바뀔 수 있어요. 구매 전 쿠팡 화면의 옵션과 가격을 확인해 주세요.</p>
-<p>그림: Microsoft Fluent Emoji (MIT License) · 리파이너리</p></footer></body></html>`;
+<p>그림: Microsoft Fluent Emoji (MIT License) · 리파이너리</p></footer>${DOCK}</body></html>`;
 
 function page(g, groups) {
   const p0 = per(g.unit, g.items[0].unit_price);
@@ -99,7 +111,7 @@ function page(g, groups) {
   const last = per(g.unit, g.items[g.items.length - 1].unit_price);
   const gap = g.items.length > 1 ? `같은 ${title(g)}인데 ${g.items.length}위는 ${p0.label}당 ${won(last.v)}으로, 1위보다 ${Math.round((last.v / p0.v - 1) * 100)}% 비싸요.` : "";
   return { path, html: `${HEAD(t, d, path)}
-<header><div class="wrap"><a class="brand" href="${SITE}"><img src="${SITE}emoji/shopping_cart.png" alt=""><span class="word">어디싸지</span></a>
+<header><div class="wrap"><div class="brandrow"><a class="brand" href="${SITE}"><img src="${SITE}emoji/shopping_cart.png" alt=""><span class="word">어디싸지</span></a>${GET}</div>
 <h1>${esc(h1)}</h1><p class="lede">${today} 기준 · 쿠팡 인기 ${title(g)} ${g.compared}개 비교 · 하루 4번 갱신</p></div></header>
 <main class="wrap">
 <p class="sum">지금 ${p0.label}당 제일 싼 ${esc(title(g))}${eunNeun(title(g))} <b>${esc(g.items[0].brand ?? g.items[0].name.split(/[ ,]/)[0])} ${won(p0.v)}</b>이에요. ${esc(gap)}</p>
@@ -152,7 +164,8 @@ if (existsSync(idx)) {
   const links = ORDER.filter((grp) => groups.some((g) => g.grp === grp)).map((grp) =>
     `<p><img src="emoji/${ART[grp]}.png" alt="" width="18" height="18"> <b>${esc(grp)}</b> ` +
     groups.filter((g) => g.grp === grp).map((g) => `<a href="p/${encodeURIComponent(slug(g))}/">${esc(title(g))} 최저가</a>`).join(" · ") + "</p>").join("\n");
-  writeFileSync(idx, readFileSync(idx, "utf8").replace("<!--PAGES-->", links).replace("<!--APP-->", appBox("app")));
+  writeFileSync(idx, readFileSync(idx, "utf8").replace("<!--PAGES-->", links).replace("<!--APP-->", appBox("app"))
+    .replace("/*GETCSS*/", APP_URL ? GETCSS : "").replace("<!--IOS-->", IOS).replace("<!--GET-->", GET).replace("<!--DOCK-->", DOCK));
 }
 // 앱 공유 링크가 아직 페이지 없는 품목을 가리켜도 첫 화면으로 보낸다 (GitHub Pages는 없는 주소에 이 파일을 띄움)
 writeFileSync(join(OUT, "404.html"), `<!doctype html><html lang="ko"><head><meta charset="utf-8">

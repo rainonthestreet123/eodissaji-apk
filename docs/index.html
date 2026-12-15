@@ -89,12 +89,20 @@
   .pages img { vertical-align: -3px; }
   .pages a { color: var(--ink2); }
   :focus-visible { outline: 3px solid #3b6fd8; outline-offset: 2px; }
+  .brandrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.get{flex:none;background:var(--sticker);color:var(--ink);border:1px solid var(--stickerEdge);border-radius:10px;padding:7px 12px;font-size:14px;font-weight:700;text-decoration:none;line-height:1.2}
+.get:active,.dock .get:active{opacity:.85}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--rail);color:#fff;border-top:1px solid #2A2D33;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.dock .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dock p{margin:0;font-size:13.5px;line-height:1.4;color:#fff}
+body{padding-bottom:68px}.ios body{padding-bottom:0}.ios .dock,.ios .get{display:none}
 </style>
+<script>if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.documentElement.classList.add("ios")</script>
 </head>
 <body>
 <header class="rail">
   <div class="wrap">
-    <div class="brand"><img src="emoji/shopping_cart.png" alt=""><span class="word">어디싸지</span></div>
+    <div class="brandrow"><div class="brand"><img src="emoji/shopping_cart.png" alt=""><span class="word">어디싸지</span></div><a class="get" href="https://play.google.com/store/apps/details?id=kr.refinery.eodissaji" rel="noopener">앱 받기</a></div>
     <p class="lede">같은 30롤인데 <mark>1m당</mark> 가격은 2배 차이.<br>품목마다 지금 제일 싼 것 하나만.</p>
     <p class="lede-sub">쿠팡 인기상품을 1m·1매·100ml당 가격으로 다시 계산해요</p>
   </div>
@@ -234,5 +242,6 @@ async function load() {
 }
 chips(); load();
 </script>
+<div class="dock"><div class="wrap"><p>다 떨어질 때쯤, 쌀 때만 알려드려요</p><a class="get" href="https://play.google.com/store/apps/details?id=kr.refinery.eodissaji" rel="noopener">앱 받기</a></div></div>
 </body>
 </html>
