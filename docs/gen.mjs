@@ -9,8 +9,10 @@ const API = "https://cusemssoqicnpifefrxg.supabase.co/functions/v1/eodissaji-api
 const SITE = "https://rainonthestreet123.github.io/eodissaji-apk/";
 // 앱 설치 링크. 비어 있으면 버튼을 안 그린다 → 플레이스토어에 올라가는 날 이 값만 넣으면 모든 페이지에 버튼이 생긴다
 const APP_URL = "https://play.google.com/store/apps/details?id=kr.refinery.eodissaji";
+// 플레이 콘솔 '획득 보고서'에서 어느 버튼으로 왔는지 보이게 위치마다 utm 을 붙인다
+const appLink = (spot) => `${APP_URL}&referrer=${encodeURIComponent(`utm_source=web&utm_medium=${spot}&utm_campaign=organic`)}`;
 const appBox = (cls) => APP_URL
-  ? `<p class="${cls}">휴지·세제처럼 다시 사는 건 떨어질 때쯤, 쌀 때만 알려드려요.<br><a class="go" href="${APP_URL}" rel="noopener">어디싸지 앱으로 알림 받기 →</a></p>`
+  ? `<p class="${cls}">휴지·세제처럼 다시 사는 건 떨어질 때쯤, 쌀 때만 알려드려요.<br><a class="go" href="${appLink("box")}" rel="noopener">어디싸지 앱으로 알림 받기 →</a></p>`
   : "";
 const ORDER = ["휴지", "육아·물티슈", "세제", "욕실", "주방·생활", "식품", "반려"];
 const ART = { 휴지: "roll_of_paper", "육아·물티슈": "baby_bottle", 세제: "bubbles", 욕실: "lotion_bottle", "주방·생활": "sponge", 식품: "cooked_rice", 반려: "dog_face" };
@@ -79,8 +81,8 @@ const GETCSS = `.brandrow{display:flex;align-items:center;justify-content:space-
 .dock p{margin:0;font-size:13.5px;line-height:1.4;color:#fff}
 body{padding-bottom:68px}.ios body{padding-bottom:0}.ios .dock,.ios .get{display:none}`;
 const IOS = `<script>if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.documentElement.classList.add("ios")</script>`;
-const GET = APP_URL ? `<a class="get" href="${APP_URL}" rel="noopener">앱 받기</a>` : "";
-const DOCK = APP_URL ? `<div class="dock"><div class="wrap"><p>다 떨어질 때쯤, 쌀 때만 알려드려요</p><a class="get" href="${APP_URL}" rel="noopener">앱 받기</a></div></div>` : "";
+const GET = APP_URL ? `<a class="get" href="${appLink("header")}" rel="noopener">앱 받기</a>` : "";
+const DOCK = APP_URL ? `<div class="dock"><div class="wrap"><p>다 떨어질 때쯤, 쌀 때만 알려드려요</p><a class="get" href="${appLink("dock")}" rel="noopener">앱 받기</a></div></div>` : "";
 
 const HEAD = (t, d, path) => `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(t)}</title>
