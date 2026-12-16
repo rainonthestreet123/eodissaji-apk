@@ -45,6 +45,14 @@ const title = (g) => g.spec ?? g.keyword + (g.variant ? " " + g.variant : "");
 const kst = new Date(Date.now() + 9 * 3600e3);
 const today = `${kst.getUTCMonth() + 1}월 ${kst.getUTCDate()}일`;
 const iso = kst.toISOString().slice(0, 10);
+// 페이지에 찍는 확인 시각: 그 목록에서 가장 최근에 가격을 확인한 시각 (KST, '12월 16일 14시')
+const checkedAt = (g) => {
+  const t = Math.max(...g.items.map((r) => Date.parse(r.collected_at) || 0));
+  const k = new Date((t || Date.now()) + 9 * 3600e3);
+  return `${k.getUTCMonth() + 1}월 ${k.getUTCDate()}일 ${k.getUTCHours()}시`;
+};
+// 상품명 속 의미 없는 ', 1g' 같은 토막은 화면에서만 지운다
+const cleanName = (n) => String(n).replace(/,\s*1\s?g(?=,|$)/gi, "").replace(/\s{2,}/g, " ").trim();
 
 const CSS = `:root{--shelf:#F3F5F9;--tag:#fff;--rule:#DFE4EC;--ink:#1B1D21;--ink2:#4D525A;--sub:#646B76;--rail:#14161A;--railSub:#A3A9B2;--sticker:#FFE14D;--stickerEdge:#D9C66A}
 *{box-sizing:border-box}body{margin:0;background:var(--shelf);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:15px;line-height:1.55;word-break:keep-all}
@@ -93,13 +101,14 @@ function page(g, groups) {
     ? `${title(g)} 추천 · 대용량 가성비 순위 (${p0.label}당, ${today}) | 어디싸지`
     : `${title(g)} 최저가 · ${p0.label}당 가격 순위 TOP${g.items.length} (${today}) | 어디싸지`;
   const h1 = reco ? `${title(g)} 추천 · ${p0.label}당 가성비 순위` : `${title(g)} 최저가 · ${p0.label}당 TOP${g.items.length}`;
-  const d = `${today} 기준 쿠팡 인기 ${title(g)} ${g.compared}개를 ${p0.label}당 가격으로 비교했어요. 1위 ${g.items[0].name} ${p0.label}당 ${won(p0.v)}.`;
+  const checked = checkedAt(g);
+  const d = `${checked} 기준 쿠팡 인기 ${title(g)} ${g.compared}개를 ${p0.label}당 가격으로 비교했어요. 1위 ${g.items[0].name} ${p0.label}당 ${won(p0.v)}.`;
   const path = `p/${encodeURIComponent(slug(g))}/`;
   const list = g.items.map((r, i) => {
     const p = per(g.unit, r.unit_price);
     return `<li class="it"><span class="rk">${i + 1}</span>
 <a href="${esc(r.affiliate_url)}" target="_blank" rel="sponsored nofollow noopener"><img class="th" src="${esc(r.image_url)}" alt="${esc(r.name)}" loading="lazy" referrerpolicy="no-referrer"></a>
-<div><p class="nm"><a href="${esc(r.affiliate_url)}" target="_blank" rel="sponsored nofollow noopener" style="color:inherit;text-decoration:none">${r.brand ? `<span class="br">${esc(r.brand)}</span>` : ""}${esc(r.name)}</a></p>
+<div><p class="nm"><a href="${esc(r.affiliate_url)}" target="_blank" rel="sponsored nofollow noopener" style="color:inherit;text-decoration:none">${r.brand ? `<span class="br">${esc(r.brand)}</span> ` : ""}${esc(cleanName(r.name))}</a></p>
 <span class="up">${p.label}당 ${won(p.v)}</span><span class="tot">${Number(r.price).toLocaleString("ko-KR")}원${r.is_rocket ? " · 로켓배송" : ""}</span><br>
 <a class="go" href="${esc(r.affiliate_url)}" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a></div></li>`;
   }).join("\n");
@@ -109,10 +118,16 @@ function page(g, groups) {
     itemListElement: g.items.map((r, i) => ({ "@type": "ListItem", position: i + 1, name: r.name })) };
   const second = g.items[1] ? per(g.unit, g.items[1].unit_price) : null;
   const last = per(g.unit, g.items[g.items.length - 1].unit_price);
-  const gap = g.items.length > 1 ? `같은 ${title(g)}인데 ${g.items.length}위는 ${p0.label}당 ${won(last.v)}으로, 1위보다 ${Math.round((last.v / p0.v - 1) * 100)}% 비싸요.` : "";
+  // 차이가 150%를 넘으면 퍼센트 대신 말로만 (큰 숫자는 과장처럼 보이고, 규격이 섞였을 때 틀리기 쉽다)
+  const gapPct = Math.round((last.v / p0.v - 1) * 100);
+  const gap = g.items.length > 1
+    ? gapPct > 150
+      ? `같은 ${title(g)}여도 ${p0.label}당 가격 차이가 커요. ${g.items.length}위는 ${won(last.v)}이에요.`
+      : `같은 ${title(g)}인데 ${g.items.length}위는 ${p0.label}당 ${won(last.v)}으로, 1위보다 ${gapPct}% 비싸요.`
+    : "";
   return { path, html: `${HEAD(t, d, path)}
 <header><div class="wrap"><div class="brandrow"><a class="brand" href="${SITE}"><img src="${SITE}emoji/shopping_cart.png" alt=""><span class="word">어디싸지</span></a>${GET}</div>
-<h1>${esc(h1)}</h1><p class="lede">${today} 기준 · 쿠팡 인기 ${title(g)} ${g.compared}개 비교 · 하루 4번 갱신</p></div></header>
+<h1>${esc(h1)}</h1><p class="lede">${checked} 확인 · 쿠팡 인기 ${title(g)} ${g.compared}개 비교 · 하루 여러 번 갱신</p></div></header>
 <main class="wrap">
 <p class="sum">지금 ${p0.label}당 제일 싼 ${esc(title(g))}${eunNeun(title(g))} <b>${esc(g.items[0].brand ?? g.items[0].name.split(/[ ,]/)[0])} ${won(p0.v)}</b>이에요. ${esc(gap)}</p>
 <ol>${list}</ol>
