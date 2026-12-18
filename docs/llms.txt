@@ -25,7 +25,7 @@
 - [구연산 100g당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EA%B5%AC%EC%97%B0%EC%82%B0/): 1위 무수구연산10kg 100g당 355원
 - [락스 100g당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EB%9D%BD%EC%8A%A4/): 1위 [크로바] 100g당 71.6원
 - [베이킹소다 100g당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EB%B2%A0%EC%9D%B4%ED%82%B9%EC%86%8C%EB%8B%A4/): 1위 베이킹소다 100g당 139원
-- [섬유유연제 100ml당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%84%AC%EC%9C%A0%EC%9C%A0%EC%97%B0%EC%A0%9C/): 1위 샤프란 100ml당 240원
+- [섬유유연제 100ml당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%84%AC%EC%9C%A0%EC%9C%A0%EC%97%B0%EC%A0%9C/): 1위 한수위 100ml당 267원
 - [섬유탈취제 100ml당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%84%AC%EC%9C%A0%ED%83%88%EC%B7%A8%EC%A0%9C/): 1위 골드럽 100ml당 727원
 - [세탁세제 100ml당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%84%B8%ED%83%81%EC%84%B8%EC%A0%9C/): 1위 액츠 100ml당 266원
 - [세탁조 클리너 100g당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%84%B8%ED%83%81%EC%A1%B0-%ED%81%B4%EB%A6%AC%EB%84%88/): 1위 MAGICTAB 100g당 6,056원
@@ -66,6 +66,7 @@
 - [일회용 비닐봉투 1매당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%9D%BC%ED%9A%8C%EC%9A%A9-%EB%B9%84%EB%8B%90%EB%B4%89%ED%88%AC/): 1위 크린랩 1매당 14.2원
 - [일회용 빨대 1개당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%9D%BC%ED%9A%8C%EC%9A%A9-%EB%B9%A8%EB%8C%80/): 1위 제이디팩 1개당 15원
 - [일회용 숟가락 1개당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%9D%BC%ED%9A%8C%EC%9A%A9-%EC%88%9F%EA%B0%80%EB%9D%BD/): 1위 줄줄이 1개당 20원
+- [일회용 행주 1개당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%9D%BC%ED%9A%8C%EC%9A%A9-%ED%96%89%EC%A3%BC/): 1위 이너홈 1개당 124원
 - [정전기 청소포 1매당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%A0%95%EC%A0%84%EA%B8%B0-%EC%B2%AD%EC%86%8C%ED%8F%AC/): 1위 코멧 1매당 29.4원
 - [제습제 100g당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%A0%9C%EC%8A%B5%EC%A0%9C/): 1위 한수위 100g당 264원
 - [종이컵 1개당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%A2%85%EC%9D%B4%EC%BB%B5/): 1위 새로한 1개당 9.8원
