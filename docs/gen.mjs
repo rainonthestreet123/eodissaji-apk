@@ -49,6 +49,18 @@ const kst = new Date(Date.now() + 9 * 3600e3);
 const today = `${kst.getUTCMonth() + 1}월 ${kst.getUTCDate()}일`;
 const iso = kst.toISOString().slice(0, 10);
 // 페이지에 찍는 확인 시각: 그 목록에서 가장 최근에 가격을 확인한 시각 (KST, '12월 16일 14시')
+// 상품 하나의 확인 시각: atOf(r). 목록 전체는 checkedAt(g) = 제일 최근 확인 시각
+const atOf = (r) => { const k = new Date((Date.parse(r.collected_at) || Date.now()) + 9 * 3600e3); return `${k.getUTCMonth() + 1}월 ${k.getUTCDate()}일 ${k.getUTCHours()}시`; };
+// 총량: 판매가 ÷ 단위가 = 상품명에서 읽은 총 매수·길이·용량 (사람이 쿠팡 상품명과 맞춰볼 수 있게)
+const totalOf = (unit, r) => {
+  // unit_qty(상품명에서 읽은 총량)가 있으면 그걸, 없으면 판매가÷단위가 (반올림 오차가 있어 정수로)
+  const q = r.unit_qty != null ? Number(r.unit_qty) : Math.round(Number(r.price) / Number(r.unit_price));
+  if (!(q > 0) || !isFinite(q)) return null;
+  const n = (v) => v.toLocaleString("ko-KR", { maximumFractionDigits: 2 });
+  if (unit === "kg") return q < 1 ? `${n(q * 1000)}g` : `${n(q)}kg`;
+  if (unit === "L") return q < 1 ? `${n(q * 1000)}ml` : `${n(q)}L`;
+  return `${n(q)}${unit}`;
+};
 const checkedAt = (g) => {
   const t = Math.max(...g.items.map((r) => Date.parse(r.collected_at) || 0));
   const k = new Date((t || Date.now()) + 9 * 3600e3);
@@ -126,7 +138,7 @@ function page(g, groups) {
     return `<li class="it"><span class="rk">${i + 1}</span>
 <a href="${esc(r.affiliate_url)}" data-pid="${r.product_id}" target="_blank" rel="sponsored nofollow noopener"><img class="th" src="${esc(r.image_url)}" alt="${esc(r.name)}" loading="lazy" referrerpolicy="no-referrer"></a>
 <div><p class="nm"><a href="${esc(r.affiliate_url)}" data-pid="${r.product_id}" target="_blank" rel="sponsored nofollow noopener" style="color:inherit;text-decoration:none">${r.brand ? `<span class="br">${esc(r.brand)}</span> ` : ""}${esc(cleanName(r.name))}</a></p>
-<span class="up">${p.label}당 ${won(p.v)}</span><span class="tot">${Number(r.price).toLocaleString("ko-KR")}원${r.is_rocket ? " · 로켓배송" : ""}</span>
+<span class="up">${p.label}당 ${won(p.v)}</span><span class="tot">${totalOf(g.unit, r) ? `총 ${totalOf(g.unit, r)} · ` : ""}${Number(r.price).toLocaleString("ko-KR")}원${r.is_rocket ? " · 로켓배송" : ""}</span>
 </div><a class="go" href="${esc(r.affiliate_url)}" data-pid="${r.product_id}" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a></li>`;
   }).join("\n");
   const rel = groups.filter((x) => x.grp === g.grp && slug(x) !== slug(g))
@@ -141,7 +153,7 @@ function page(g, groups) {
   const rocket = g.items.find((r) => r.is_rocket);
   const faq = [
     [`지금 ${T} 중 ${L}당 제일 싼 건 뭐예요?`,
-      `${checked} 기준 쿠팡 인기 ${T} ${g.compared}개 중 1위: ${cleanName(top.name)} (${L}당 ${won(p0.v)}, 판매가 ${Number(top.price).toLocaleString("ko-KR")}원).`],
+      `${atOf(top)} 확인 기준, 쿠팡 인기 ${T} ${g.compared}개 중 1위: ${cleanName(top.name)} (${totalOf(g.unit, top) ? `총 ${totalOf(g.unit, top)}, ` : ""}판매가 ${Number(top.price).toLocaleString("ko-KR")}원, ${L}당 ${won(p0.v)}).`],
     [`${T}${eunNeun(T)} ${L}당 얼마면 싼 편이에요?`,
       `이 순위 ${g.items.length}개의 ${L}당 가격 중간값은 ${won(midP.v)}이에요.${below > 0 ? ` 1위는 중간값보다 ${below}% 싸요.` : ""} ${L}당 ${won(midP.v)}보다 낮으면 싼 편으로 보면 돼요.`],
     ...(rocket ? [[`로켓배송 ${T} 중에선 뭐가 제일 싸요?`,
@@ -154,7 +166,7 @@ function page(g, groups) {
     { "@type": "ItemList", name: `${T} ${L}당 가격 순위`, numberOfItems: g.items.length,
       itemListElement: g.items.map((r, i) => ({ "@type": "ListItem", position: i + 1,
         item: { "@type": "Product", name: cleanName(r.name), ...(r.brand ? { brand: { "@type": "Brand", name: r.brand } } : {}), ...(r.image_url ? { image: r.image_url } : {}),
-          offers: { "@type": "Offer", price: Number(r.price), priceCurrency: "KRW", url: r.affiliate_url, seller: { "@type": "Organization", name: "쿠팡" } },
+          offers: { "@type": "Offer", price: Number(r.price), priceCurrency: "KRW", url: r.affiliate_url, priceValidUntil: undefined, validFrom: r.collected_at, seller: { "@type": "Organization", name: "쿠팡" } },
           additionalProperty: { "@type": "PropertyValue", name: `${L}당 가격`, value: won(per(g.unit, r.unit_price, top.unit_price).v) } } })) },
     { "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ] };
@@ -172,6 +184,7 @@ function page(g, groups) {
 <h1>${esc(h1)}</h1><p class="lede">${checked} 확인 · 쿠팡 인기 ${title(g)} ${g.compared}개 비교 · 하루 여러 번 갱신</p></div></header>
 <main class="wrap">
 <p class="sum">지금 ${p0.label}당 제일 싼 ${esc(title(g))}${eunNeun(title(g))} <b>${esc(g.items[0].brand ?? g.items[0].name.split(/[ ,]/)[0])} ${won(p0.v)}</b>이에요. ${esc(gap)}</p>
+<p class="note">1위 기준: ${atOf(g.items[0])} 확인 · 비교 ${g.compared}개 중 1위${totalOf(g.unit, g.items[0]) ? ` · 총 ${totalOf(g.unit, g.items[0])}` : ""} · ${Number(g.items[0].price).toLocaleString("ko-KR")}원 · 쿠팡 전체 최저가가 아니라 쿠팡 인기 상품 안에서의 순위예요</p>
 <p class="note">쿠팡 파트너스 활동으로 수수료를 받아요 · 가격·옵션은 쿠팡에서 다시 확인해 주세요</p>
 <ol>${list}</ol>
 ${appBox("box")}
@@ -215,6 +228,7 @@ writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map((u) => `<url><loc>${u}</loc><lastmod>${iso}</lastmod><changefreq>daily</changefreq></url>`).join("\n")}
 </urlset>
 `);
+// llms.txt: 구글은 검색에 안 쓴다고 밝힘. 유지비가 0이라 두기만 하고 효과는 가정하지 않는다 (토론 12/18)
 writeFileSync(join(OUT, "llms.txt"), `# 어디싸지
 > 쿠팡 인기 생필품을 1매·10m·100ml·100g 같은 단위 가격으로 다시 계산해 품목별로 줄 세운 사이트. 가격은 하루 여러 번 다시 확인한다. 쿠팡 파트너스 링크를 쓴다.
 
