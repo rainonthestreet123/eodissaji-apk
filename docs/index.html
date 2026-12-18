@@ -76,6 +76,10 @@
   .go { position: relative; z-index: 1; grid-column: 1 / -1; display: flex; justify-content: center; align-items: center; gap: 6px; height: 44px; border-radius: 12px;
         background: var(--ink); color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; }
   .go:active { opacity: .85; }
+  .more { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 32px; margin-top: 4px; font-size: 13.5px; font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule); }
+  .go:focus-visible, .more:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .box { background: var(--tag); border: 1px solid var(--rule); border-radius: var(--r-card); padding: 14px 16px; margin: 6px 0 16px; font-size: 15px; display: grid; gap: 10px; }
+  ::selection { background: var(--sticker); color: var(--ink); }
   .empty, .err { text-align: center; color: var(--sub); padding: 40px 0; }
   .skel { height: 168px; border-radius: var(--r-card); background: linear-gradient(90deg, #e9ecf2 25%, #f4f6f9 50%, #e9ecf2 75%);
           background-size: 200% 100%; animation: sh 1.2s infinite; margin-bottom: 10px; }
@@ -105,7 +109,7 @@ body{padding-bottom:68px}.ios body{padding-bottom:0}.ios .dock,.ios .get{display
 <header class="rail">
   <div class="wrap">
     <div class="brandrow"><div class="brand"><img src="emoji/shopping_cart.png" alt=""><span class="word">어디싸지</span></div><a class="get" href="https://play.google.com/store/apps/details?id=kr.refinery.eodissaji&referrer=utm_source%3Dweb%26utm_medium%3Dheader%26utm_campaign%3Dorganic" rel="noopener">앱 받기</a></div>
-    <p class="lede">같은 30롤인데 <mark>1m당</mark> 가격은 2배 차이.<br>품목마다 제일 싼 것 하나만.</p>
+    <p class="lede">같은 휴지도 <mark>1m당</mark> 가격은 제각각.<br>품목마다 제일 싼 것 하나만.</p>
     <p class="lede-sub">쿠팡 인기상품을 1m·1매·100ml당 가격으로 다시 계산해요</p>
   </div>
 </header>
@@ -123,7 +127,7 @@ body{padding-bottom:68px}.ios body{padding-bottom:0}.ios .dock,.ios .get{display
 <main class="wrap">
   <div class="meta"><span id="count"></span><span id="fresh"></span></div>
   <div id="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
-  <p class="app">휴지·세제처럼 다시 사는 건 떨어질 때쯤, 쌀 때만 알려드려요.<br><a class="go" href="https://play.google.com/store/apps/details?id=kr.refinery.eodissaji&referrer=utm_source%3Dweb%26utm_medium%3Dbox%26utm_campaign%3Dorganic" rel="noopener">어디싸지 앱으로 알림 받기 →</a></p>
+  <div class="box"><p style="margin:0">휴지·세제처럼 다시 사는 건 떨어질 때쯤, 쌀 때만 알려드려요.</p><a class="go" data-app href="https://play.google.com/store/apps/details?id=kr.refinery.eodissaji&referrer=utm_source%3Dweb%26utm_medium%3Dbox%26utm_campaign%3Dorganic" rel="noopener">어디싸지 앱으로 알림 받기 <span aria-hidden="true">→</span></a></div>
 
   <section class="how pages">
     <h3>품목별 최저가 순위</h3>
@@ -208,6 +212,7 @@ function card(r) {
       <p class="name">${esc(r.name)}</p>
       <div class="price"><span class="unitp"><small>${p.label}당</small>${won(p.v)}</span><span class="total">${Number(r.price).toLocaleString('ko-KR')}원</span></div>
       <p class="facts">${facts}</p>${alt}
+      <a class="more" href="p/${encodeURIComponent(slug)}/">${r.compared}개 가격 순위 보기 <span aria-hidden="true">›</span></a>
     </div>
     <a class="go" href="${esc(r.affiliate_url)}" data-pid="${r.product_id}" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a>
   </article>`;
@@ -255,6 +260,6 @@ var send=function(o){o.src=src;o.page=decodeURIComponent(location.pathname).slic
 navigator.sendBeacon&&navigator.sendBeacon("https://cusemssoqicnpifefrxg.supabase.co/functions/v1/eodissaji-api/ev",JSON.stringify(o))};send({kind:"view"});
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;
 if(a.rel&&a.rel.indexOf("sponsored")>=0)send({kind:"click",target:"coupang",product_id:Number(a.dataset.pid)||null});
-else if(a.classList.contains("get"))send({kind:"click",target:"app"})},true)}catch(_){}})()</script>
+else if(a.classList.contains("get")||a.hasAttribute("data-app"))send({kind:"click",target:"app"})},true)}catch(_){}})()</script>
 </body>
 </html>

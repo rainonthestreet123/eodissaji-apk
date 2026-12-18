@@ -12,7 +12,7 @@ const APP_URL = "https://play.google.com/store/apps/details?id=kr.refinery.eodis
 // 플레이 콘솔 '획득 보고서'에서 어느 버튼으로 왔는지 보이게 위치마다 utm 을 붙인다
 const appLink = (spot) => `${APP_URL}&referrer=${encodeURIComponent(`utm_source=web&utm_medium=${spot}&utm_campaign=organic`)}`;
 const appBox = (cls) => APP_URL
-  ? `<p class="${cls}">휴지·세제처럼 다시 사는 건 떨어질 때쯤, 쌀 때만 알려드려요.<br><a class="go" href="${appLink("box")}" rel="noopener">어디싸지 앱으로 알림 받기 →</a></p>`
+  ? `<div class="${cls}"><p style="margin:0">휴지·세제처럼 다시 사는 건 떨어질 때쯤, 쌀 때만 알려드려요.</p><a class="go" data-app href="${appLink("box")}" rel="noopener">어디싸지 앱으로 알림 받기 <span aria-hidden="true">→</span></a></div>`
   : "";
 const ORDER = ["휴지", "육아·물티슈", "세제", "욕실", "주방·생활", "식품", "반려"];
 const ART = { 휴지: "roll_of_paper", "육아·물티슈": "baby_bottle", 세제: "bubbles", 욕실: "lotion_bottle", "주방·생활": "sponge", 식품: "cooked_rice", 반려: "dog_face" };
@@ -64,11 +64,17 @@ header{background:var(--rail);color:#fff;padding:14px 0 20px}.brand{display:flex
 .word{font-family:"Black Han Sans",sans-serif;font-size:22px}h1{font-size:22px;line-height:1.35;margin:16px 0 6px;letter-spacing:-.3px}
 .lede{color:var(--railSub);margin:0;font-size:14px}.sum{background:var(--tag);border:1px solid var(--rule);border-radius:16px;padding:14px 16px;margin:16px 0;font-size:15px}
 .sum b{background:var(--sticker);padding:0 4px;border-radius:4px}ol{list-style:none;padding:0;margin:0}
-li.it{background:var(--tag);border:1px solid var(--rule);border-radius:16px;padding:12px;margin-bottom:10px;display:grid;grid-template-columns:28px 64px 1fr;gap:10px;align-items:start}
+li.it{background:var(--tag);border:1px solid var(--rule);border-radius:16px;padding:12px;margin-bottom:10px;display:grid;grid-template-columns:24px 64px minmax(0,1fr);gap:10px;align-items:start}
+li.it:first-child{border:2px solid var(--stickerEdge);padding:14px 12px}li.it:first-child .rk{background:var(--sticker);border-radius:8px;padding:2px 0 0;line-height:1.3}
 .rk{font-family:"Black Han Sans",sans-serif;font-size:20px;text-align:center;padding-top:4px}.th{overflow:hidden;color:transparent;font-size:0;width:64px;height:64px;border-radius:10px;border:1px solid var(--rule);object-fit:contain;background:#fff}
 .nm{margin:0 0 6px;font-size:13.5px;color:var(--ink2);line-height:1.4}.br{font-size:12px;font-weight:600;border:1px solid var(--rule);border-radius:6px;padding:0 6px;margin-right:4px;background:var(--shelf)}
 .up{background:var(--sticker);border:1px solid var(--stickerEdge);border-radius:8px;padding:1px 7px;font-weight:800;font-variant-numeric:tabular-nums}.tot{color:var(--sub);font-size:13px;margin-left:6px}
-.go{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:700;text-decoration:none;border:1px solid var(--ink);border-radius:10px;padding:6px 12px}
+.go{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:6px;min-height:44px;font-size:15px;font-weight:700;text-decoration:none;border:1px solid var(--ink);border-radius:12px;background:var(--tag);color:var(--ink)}
+.go:active{opacity:.85}.go:focus-visible,.get:focus-visible,.rel a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+li.it:first-child .go{background:var(--ink);color:#fff}.nm{font-size:14px;color:var(--ink)}.up{font-size:16px}
+.note{color:var(--sub);font-size:12.5px;margin:-6px 0 12px}
+.box{background:var(--tag);border:1px solid var(--rule);border-radius:16px;padding:14px 16px;margin:16px 0;font-size:15px}.box .go{margin-top:10px}
+::selection{background:var(--sticker);color:var(--ink)}
 h2{font-size:17px;margin:26px 0 8px}.how{color:var(--ink2);font-size:14px}.how li{margin-bottom:4px}
 .rel{display:flex;flex-wrap:wrap;gap:6px}.rel a{background:var(--tag);border:1px solid var(--rule);border-radius:999px;padding:5px 12px;font-size:14px;text-decoration:none}
 footer{color:var(--sub);font-size:12.5px;padding:24px 0 40px}footer p{margin:0 0 6px}`;
@@ -100,10 +106,10 @@ var send=function(o){o.src=src;o.page=decodeURIComponent(location.pathname).slic
 navigator.sendBeacon&&navigator.sendBeacon("${API}/ev",JSON.stringify(o))};send({kind:"view"});
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;
 if(a.rel&&a.rel.indexOf("sponsored")>=0)send({kind:"click",target:"coupang",product_id:Number(a.dataset.pid)||null});
-else if(a.classList.contains("get"))send({kind:"click",target:"app"})},true)}catch(_){}})()</script>`;
-const FOOT = `<footer class="wrap"><p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+else if(a.classList.contains("get")||a.hasAttribute("data-app"))send({kind:"click",target:"app"})},true)}catch(_){}})()</script>`;
+const FOOT = (dock = DOCK) => `<footer class="wrap"><p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 <p>가격은 수집 시점 기준이며 쿠팡에서 바뀔 수 있어요. 구매 전 쿠팡 화면의 옵션과 가격을 확인해 주세요.</p>
-<p>그림: Microsoft Fluent Emoji (MIT License) · 리파이너리</p></footer>${DOCK}${TRACK}</body></html>`;
+<p>그림: Microsoft Fluent Emoji (MIT License) · 리파이너리</p></footer>${dock}${TRACK}</body></html>`;
 
 function page(g, groups) {
   const p0 = per(g.unit, g.items[0].unit_price, g.items[0].unit_price);
@@ -120,8 +126,8 @@ function page(g, groups) {
     return `<li class="it"><span class="rk">${i + 1}</span>
 <a href="${esc(r.affiliate_url)}" data-pid="${r.product_id}" target="_blank" rel="sponsored nofollow noopener"><img class="th" src="${esc(r.image_url)}" alt="${esc(r.name)}" loading="lazy" referrerpolicy="no-referrer"></a>
 <div><p class="nm"><a href="${esc(r.affiliate_url)}" data-pid="${r.product_id}" target="_blank" rel="sponsored nofollow noopener" style="color:inherit;text-decoration:none">${r.brand ? `<span class="br">${esc(r.brand)}</span> ` : ""}${esc(cleanName(r.name))}</a></p>
-<span class="up">${p.label}당 ${won(p.v)}</span><span class="tot">${Number(r.price).toLocaleString("ko-KR")}원${r.is_rocket ? " · 로켓배송" : ""}</span><br>
-<a class="go" href="${esc(r.affiliate_url)}" data-pid="${r.product_id}" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a></div></li>`;
+<span class="up">${p.label}당 ${won(p.v)}</span><span class="tot">${Number(r.price).toLocaleString("ko-KR")}원${r.is_rocket ? " · 로켓배송" : ""}</span>
+</div><a class="go" href="${esc(r.affiliate_url)}" data-pid="${r.product_id}" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 <span aria-hidden="true">→</span></a></li>`;
   }).join("\n");
   const rel = groups.filter((x) => x.grp === g.grp && slug(x) !== slug(g))
     .map((x) => `<a href="${SITE}p/${encodeURIComponent(slug(x))}/">${esc(title(x))}</a>`).join("");
@@ -141,8 +147,9 @@ function page(g, groups) {
 <h1>${esc(h1)}</h1><p class="lede">${checked} 확인 · 쿠팡 인기 ${title(g)} ${g.compared}개 비교 · 하루 여러 번 갱신</p></div></header>
 <main class="wrap">
 <p class="sum">지금 ${p0.label}당 제일 싼 ${esc(title(g))}${eunNeun(title(g))} <b>${esc(g.items[0].brand ?? g.items[0].name.split(/[ ,]/)[0])} ${won(p0.v)}</b>이에요. ${esc(gap)}</p>
+<p class="note">쿠팡 파트너스 활동으로 수수료를 받아요 · 가격·옵션은 쿠팡에서 다시 확인해 주세요</p>
 <ol>${list}</ol>
-${appBox("sum")}
+${appBox("box")}
 <h2>이렇게 계산했어요</h2><ul class="how">
 ${reco ? `<li>광고·후기 대신 숫자로 골랐어요. 대용량일수록 싸다는 말이 맞는지, ${p0.label}당 가격으로 직접 비교했어요.</li>` : ""}
 <li>쿠팡 검색 상위(많이 팔리는) ${esc(g.keyword)} 중에서, 상품명에 용량·개수가 적힌 것만 골라 ${p0.label}당 가격으로 나눴어요.</li>
@@ -151,7 +158,7 @@ ${reco ? `<li>광고·후기 대신 숫자로 골랐어요. 대용량일수록 �
 ${rel ? `<h2>${esc(g.grp)} 다른 품목</h2><div class="rel">${rel}</div>` : ""}
 <h2>전체 품목</h2><div class="rel"><a href="${SITE}">오늘의 품목별 최저가 전체 보기</a></div>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-</main>${FOOT}` };
+<style>body{padding-bottom:0}</style></main>${FOOT("")}` };
 }
 
 const data = process.env.RANKING_FILE ? JSON.parse(readFileSync(process.env.RANKING_FILE, "utf8")) : await (async () => {
@@ -190,7 +197,7 @@ if (existsSync(idx)) {
   const links = ORDER.filter((grp) => groups.some((g) => g.grp === grp)).map((grp) =>
     `<p><img src="emoji/${ART[grp]}.png" alt="" width="18" height="18"> <b>${esc(grp)}</b> ` +
     groups.filter((g) => g.grp === grp).map((g) => `<a href="p/${encodeURIComponent(slug(g))}/">${esc(title(g))} 최저가</a>`).join(" · ") + "</p>").join("\n");
-  writeFileSync(idx, readFileSync(idx, "utf8").replace("<!--PAGES-->", links).replace("<!--APP-->", appBox("app"))
+  writeFileSync(idx, readFileSync(idx, "utf8").replace("<!--PAGES-->", links).replace("<!--APP-->", appBox("box"))
     .replace("/*GETCSS*/", APP_URL ? GETCSS : "").replace("<!--IOS-->", IOS).replace("<!--GET-->", GET).replace("<!--DOCK-->", DOCK + TRACK));
 }
 // 앱 공유 링크가 아직 페이지 없는 품목을 가리켜도 첫 화면으로 보낸다 (GitHub Pages는 없는 주소에 이 파일을 띄움)
