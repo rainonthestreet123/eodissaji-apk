@@ -92,9 +92,17 @@ const HEAD = (t, d, path) => `<!DOCTYPE html><html lang="ko"><head><meta charset
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
 <style>${CSS}${APP_URL ? GETCSS : ""}</style>${IOS}</head><body>`;
+// 방문·쿠팡 이동 기록: 링크는 그대로 두고 비콘만 보낸다(IP·브라우저 정보 저장 안 함). 토론 3라운드 '측정 먼저'
+const TRACK = `<script>(function(){try{var q=new URLSearchParams(location.search),u=q.get("utm_source"),m=q.get("utm_medium");
+var src=u==="threads"?"threads":"web",utm=u?(u+(m?"/"+m:"")):null,ref=document.referrer?new URL(document.referrer).hostname:null;
+var send=function(o){o.src=src;o.page=decodeURIComponent(location.pathname).slice(0,120);o.utm=utm;o.ref=ref;
+navigator.sendBeacon&&navigator.sendBeacon("${API}/ev",JSON.stringify(o))};send({kind:"view"});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;
+if(a.rel&&a.rel.indexOf("sponsored")>=0)send({kind:"click",product_id:Number(a.dataset.pid)||null});
+else if(a.classList.contains("get"))send({kind:"click",ref:"app"})},true)}catch(_){}})()</script>`;
 const FOOT = `<footer class="wrap"><p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 <p>가격은 수집 시점 기준이며 쿠팡에서 바뀔 수 있어요. 구매 전 쿠팡 화면의 옵션과 가격을 확인해 주세요.</p>
-<p>그림: Microsoft Fluent Emoji (MIT License) · 리파이너리</p></footer>${DOCK}</body></html>`;
+<p>그림: Microsoft Fluent Emoji (MIT License) · 리파이너리</p></footer>${DOCK}${TRACK}</body></html>`;
 
 function page(g, groups) {
   const p0 = per(g.unit, g.items[0].unit_price);
@@ -109,10 +117,10 @@ function page(g, groups) {
   const list = g.items.map((r, i) => {
     const p = per(g.unit, r.unit_price);
     return `<li class="it"><span class="rk">${i + 1}</span>
-<a href="${esc(r.affiliate_url)}" target="_blank" rel="sponsored nofollow noopener"><img class="th" src="${esc(r.image_url)}" alt="${esc(r.name)}" loading="lazy" referrerpolicy="no-referrer"></a>
-<div><p class="nm"><a href="${esc(r.affiliate_url)}" target="_blank" rel="sponsored nofollow noopener" style="color:inherit;text-decoration:none">${r.brand ? `<span class="br">${esc(r.brand)}</span> ` : ""}${esc(cleanName(r.name))}</a></p>
+<a href="${esc(r.affiliate_url)}" data-pid="${r.product_id}" target="_blank" rel="sponsored nofollow noopener"><img class="th" src="${esc(r.image_url)}" alt="${esc(r.name)}" loading="lazy" referrerpolicy="no-referrer"></a>
+<div><p class="nm"><a href="${esc(r.affiliate_url)}" data-pid="${r.product_id}" target="_blank" rel="sponsored nofollow noopener" style="color:inherit;text-decoration:none">${r.brand ? `<span class="br">${esc(r.brand)}</span> ` : ""}${esc(cleanName(r.name))}</a></p>
 <span class="up">${p.label}당 ${won(p.v)}</span><span class="tot">${Number(r.price).toLocaleString("ko-KR")}원${r.is_rocket ? " · 로켓배송" : ""}</span><br>
-<a class="go" href="${esc(r.affiliate_url)}" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a></div></li>`;
+<a class="go" href="${esc(r.affiliate_url)}" data-pid="${r.product_id}" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기 →</a></div></li>`;
   }).join("\n");
   const rel = groups.filter((x) => x.grp === g.grp && slug(x) !== slug(g))
     .map((x) => `<a href="${SITE}p/${encodeURIComponent(slug(x))}/">${esc(title(x))}</a>`).join("");
@@ -182,7 +190,7 @@ if (existsSync(idx)) {
     `<p><img src="emoji/${ART[grp]}.png" alt="" width="18" height="18"> <b>${esc(grp)}</b> ` +
     groups.filter((g) => g.grp === grp).map((g) => `<a href="p/${encodeURIComponent(slug(g))}/">${esc(title(g))} 최저가</a>`).join(" · ") + "</p>").join("\n");
   writeFileSync(idx, readFileSync(idx, "utf8").replace("<!--PAGES-->", links).replace("<!--APP-->", appBox("app"))
-    .replace("/*GETCSS*/", APP_URL ? GETCSS : "").replace("<!--IOS-->", IOS).replace("<!--GET-->", GET).replace("<!--DOCK-->", DOCK));
+    .replace("/*GETCSS*/", APP_URL ? GETCSS : "").replace("<!--IOS-->", IOS).replace("<!--GET-->", GET).replace("<!--DOCK-->", DOCK + TRACK));
 }
 // 앱 공유 링크가 아직 페이지 없는 품목을 가리켜도 첫 화면으로 보낸다 (GitHub Pages는 없는 주소에 이 파일을 띄움)
 writeFileSync(join(OUT, "404.html"), `<!doctype html><html lang="ko"><head><meta charset="utf-8">
