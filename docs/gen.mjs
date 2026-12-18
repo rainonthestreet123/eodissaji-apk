@@ -107,7 +107,7 @@ const HEAD = (t, d, path) => `<!DOCTYPE html><html lang="ko"><head><meta charset
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(t)}</title>
 <meta name="description" content="${esc(d)}"><link rel="canonical" href="${SITE}${path}">
 <meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(d)}"><meta property="og:type" content="article">
-<meta name="theme-color" content="#14161A"><link rel="icon" href="${SITE}emoji/shopping_cart.png">
+<meta name="theme-color" content="#14161A"><link rel="icon" href="${SITE}logo-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
 <style>${CSS}${APP_URL ? GETCSS : ""}</style>${IOS}</head><body>`;
@@ -180,7 +180,7 @@ function page(g, groups) {
       : `같은 ${title(g)}인데 ${g.items.length}위는 ${p0.label}당 ${won(last.v)}으로, 1위보다 ${gapPct}% 비싸요.`
     : "";
   return { path, html: `${HEAD(t, d, path)}
-<header><div class="wrap"><div class="brandrow"><a class="brand" href="${SITE}"><img src="${SITE}emoji/shopping_cart.png" alt=""><span class="word">어디싸지</span></a>${GET}</div>
+<header><div class="wrap"><div class="brandrow"><a class="brand" href="${SITE}"><img src="${SITE}logo-mark.png" alt="" style="border-radius:22%"><span class="word">어디싸지</span></a>${GET}</div>
 <h1>${esc(h1)}</h1><p class="lede">${checked} 확인 · 쿠팡 인기 ${title(g)} ${g.compared}개 비교 · 하루 여러 번 갱신</p></div></header>
 <main class="wrap">
 <p class="sum">지금 ${p0.label}당 제일 싼 ${esc(title(g))}${eunNeun(title(g))} <b>${esc(g.items[0].brand ?? g.items[0].name.split(/[ ,]/)[0])} ${won(p0.v)}</b>이에요. ${esc(gap)}</p>
