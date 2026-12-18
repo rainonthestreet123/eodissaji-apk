@@ -81,7 +81,7 @@ body{padding-bottom:68px}.ios body{padding-bottom:0}.ios .dock,.ios .get{display
 <style>body{padding-bottom:0}</style></main><footer class="wrap"><p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 <p>가격은 수집 시점 기준이며 쿠팡에서 바뀔 수 있어요. 구매 전 쿠팡 화면의 옵션과 가격을 확인해 주세요.</p>
 <p>그림: Microsoft Fluent Emoji (MIT License) · 리파이너리</p></footer><script>(function(){try{var q=new URLSearchParams(location.search),u=q.get("utm_source"),m=q.get("utm_medium");
-var src=u==="threads"?"threads":"web",utm=u?(u+(m?"/"+m:"")):null,ref=document.referrer?new URL(document.referrer).hostname:null;
+var cp=q.get("utm_campaign"),ct=q.get("utm_content");var src=u==="threads"?"threads":"web",utm=u?[u,m,cp,ct].filter(Boolean).join("/"):null,ref=document.referrer?new URL(document.referrer).hostname:null;
 var send=function(o){o.src=src;o.page=decodeURIComponent(location.pathname).slice(0,120);o.utm=utm;o.ref=ref;
 navigator.sendBeacon&&navigator.sendBeacon("https://cusemssoqicnpifefrxg.supabase.co/functions/v1/eodissaji-api/ev",JSON.stringify(o))};send({kind:"view"});
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;

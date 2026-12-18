@@ -255,7 +255,7 @@ async function load() {
 chips(); load();
 </script>
 <div class="dock"><div class="wrap"><p>다 떨어질 때쯤, 쌀 때만 알려드려요</p><a class="get" href="https://play.google.com/store/apps/details?id=kr.refinery.eodissaji&referrer=utm_source%3Dweb%26utm_medium%3Ddock%26utm_campaign%3Dorganic" rel="noopener">앱 받기</a></div></div><script>(function(){try{var q=new URLSearchParams(location.search),u=q.get("utm_source"),m=q.get("utm_medium");
-var src=u==="threads"?"threads":"web",utm=u?(u+(m?"/"+m:"")):null,ref=document.referrer?new URL(document.referrer).hostname:null;
+var cp=q.get("utm_campaign"),ct=q.get("utm_content");var src=u==="threads"?"threads":"web",utm=u?[u,m,cp,ct].filter(Boolean).join("/"):null,ref=document.referrer?new URL(document.referrer).hostname:null;
 var send=function(o){o.src=src;o.page=decodeURIComponent(location.pathname).slice(0,120);o.utm=utm;o.ref=ref;
 navigator.sendBeacon&&navigator.sendBeacon("https://cusemssoqicnpifefrxg.supabase.co/functions/v1/eodissaji-api/ev",JSON.stringify(o))};send({kind:"view"});
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;

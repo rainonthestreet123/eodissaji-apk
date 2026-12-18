@@ -113,7 +113,7 @@ const HEAD = (t, d, path) => `<!DOCTYPE html><html lang="ko"><head><meta charset
 <style>${CSS}${APP_URL ? GETCSS : ""}</style>${IOS}</head><body>`;
 // 방문·쿠팡 이동 기록: 링크는 그대로 두고 비콘만 보낸다(IP·브라우저 정보 저장 안 함). 토론 3라운드 '측정 먼저'
 const TRACK = `<script>(function(){try{var q=new URLSearchParams(location.search),u=q.get("utm_source"),m=q.get("utm_medium");
-var src=u==="threads"?"threads":"web",utm=u?(u+(m?"/"+m:"")):null,ref=document.referrer?new URL(document.referrer).hostname:null;
+var cp=q.get("utm_campaign"),ct=q.get("utm_content");var src=u==="threads"?"threads":"web",utm=u?[u,m,cp,ct].filter(Boolean).join("/"):null,ref=document.referrer?new URL(document.referrer).hostname:null;
 var send=function(o){o.src=src;o.page=decodeURIComponent(location.pathname).slice(0,120);o.utm=utm;o.ref=ref;
 navigator.sendBeacon&&navigator.sendBeacon("${API}/ev",JSON.stringify(o))};send({kind:"view"});
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;
