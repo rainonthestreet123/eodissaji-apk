@@ -72,7 +72,7 @@ li.it:first-child{border:2px solid var(--stickerEdge);padding:14px 12px}li.it:fi
 .go{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:6px;min-height:44px;font-size:15px;font-weight:700;text-decoration:none;border:1px solid var(--ink);border-radius:12px;background:var(--tag);color:var(--ink)}
 .go:active{opacity:.85}.go:focus-visible,.get:focus-visible,.rel a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 li.it:first-child .go{background:var(--ink);color:#fff}.nm{font-size:14px;color:var(--ink)}.up{font-size:16px}
-.note{color:var(--sub);font-size:12.5px;margin:-6px 0 12px}
+.note{color:var(--sub);font-size:12.5px;margin:-6px 0 12px}.faq{margin:0}.faq dt{font-weight:700;font-size:15px;margin-top:12px}.faq dd{margin:4px 0 0;color:var(--sub);font-size:14.5px;line-height:1.6}
 .box{background:var(--tag);border:1px solid var(--rule);border-radius:16px;padding:14px 16px;margin:16px 0;font-size:15px}.box .go{margin-top:10px}
 ::selection{background:var(--sticker);color:var(--ink)}
 h2{font-size:17px;margin:26px 0 8px}.how{color:var(--ink2);font-size:14px}.how li{margin-bottom:4px}
@@ -131,8 +131,33 @@ function page(g, groups) {
   }).join("\n");
   const rel = groups.filter((x) => x.grp === g.grp && slug(x) !== slug(g))
     .map((x) => `<a href="${SITE}p/${encodeURIComponent(slug(x))}/">${esc(title(x))}</a>`).join("");
-  const ld = { "@context": "https://schema.org", "@type": "ItemList", name: `${title(g)} ${p0.label}당 최저가`,
-    itemListElement: g.items.map((r, i) => ({ "@type": "ListItem", position: i + 1, name: r.name })) };
+  // AI 검색·검색엔진용: 답을 바로 뽑아 갈 수 있게 페이지에 보이는 숫자 그대로 구조화한다 (보이지 않는 내용은 넣지 않는다)
+  const T = title(g), L = p0.label, top = g.items[0];
+  const nameOf = (r) => r.brand ?? r.name.split(/[ ,]/)[0];
+  const ups = g.items.map((r) => Number(r.unit_price)).sort((a, b) => a - b);
+  const mid = ups.length % 2 ? ups[(ups.length - 1) / 2] : (ups[ups.length / 2 - 1] + ups[ups.length / 2]) / 2;
+  const midP = per(g.unit, mid, top.unit_price);
+  const below = Math.round((1 - Number(top.unit_price) / mid) * 100);
+  const rocket = g.items.find((r) => r.is_rocket);
+  const faq = [
+    [`지금 ${T} 중 ${L}당 제일 싼 건 뭐예요?`,
+      `${checked} 기준 쿠팡 인기 ${T} ${g.compared}개 중 1위: ${cleanName(top.name)} (${L}당 ${won(p0.v)}, 판매가 ${Number(top.price).toLocaleString("ko-KR")}원).`],
+    [`${T}${eunNeun(T)} ${L}당 얼마면 싼 편이에요?`,
+      `이 순위 ${g.items.length}개의 ${L}당 가격 중간값은 ${won(midP.v)}이에요.${below > 0 ? ` 1위는 중간값보다 ${below}% 싸요.` : ""} ${L}당 ${won(midP.v)}보다 낮으면 싼 편으로 보면 돼요.`],
+    ...(rocket ? [[`로켓배송 ${T} 중에선 뭐가 제일 싸요?`,
+      `로켓배송 중 1위: ${cleanName(rocket.name)} (${L}당 ${won(per(g.unit, rocket.unit_price, top.unit_price).v)}, 전체 ${g.items.indexOf(rocket) + 1}위).`]] : []),
+  ];
+  const faqHtml = `<h2>자주 묻는 것</h2><dl class="faq">${faq.map(([q, a]) => `<dt>${esc(q)}</dt><dd>${esc(a)}</dd>`).join("")}</dl>`;
+  const ld = { "@context": "https://schema.org", "@graph": [
+    { "@type": "WebPage", "@id": SITE + path, name: h1, dateModified: new Date(Math.max(...g.items.map((r) => +new Date(r.collected_at)))).toISOString(),
+      inLanguage: "ko-KR", isPartOf: { "@type": "WebSite", name: "어디싸지", url: SITE } },
+    { "@type": "ItemList", name: `${T} ${L}당 가격 순위`, numberOfItems: g.items.length,
+      itemListElement: g.items.map((r, i) => ({ "@type": "ListItem", position: i + 1,
+        item: { "@type": "Product", name: cleanName(r.name), ...(r.brand ? { brand: { "@type": "Brand", name: r.brand } } : {}), ...(r.image_url ? { image: r.image_url } : {}),
+          offers: { "@type": "Offer", price: Number(r.price), priceCurrency: "KRW", url: r.affiliate_url, seller: { "@type": "Organization", name: "쿠팡" } },
+          additionalProperty: { "@type": "PropertyValue", name: `${L}당 가격`, value: won(per(g.unit, r.unit_price, top.unit_price).v) } } })) },
+    { "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+  ] };
   const second = g.items[1] ? per(g.unit, g.items[1].unit_price, g.items[0].unit_price) : null;
   const last = per(g.unit, g.items[g.items.length - 1].unit_price, g.items[0].unit_price);
   // 차이가 150%를 넘으면 퍼센트 대신 말로만 (큰 숫자는 과장처럼 보이고, 규격이 섞였을 때 틀리기 쉽다)
@@ -150,6 +175,7 @@ function page(g, groups) {
 <p class="note">쿠팡 파트너스 활동으로 수수료를 받아요 · 가격·옵션은 쿠팡에서 다시 확인해 주세요</p>
 <ol>${list}</ol>
 ${appBox("box")}
+${faqHtml}
 <h2>이렇게 계산했어요</h2><ul class="how">
 ${reco ? `<li>광고·후기 대신 숫자로 골랐어요. 대용량일수록 싸다는 말이 맞는지, ${p0.label}당 가격으로 직접 비교했어요.</li>` : ""}
 <li>쿠팡 검색 상위(많이 팔리는) ${esc(g.keyword)} 중에서, 상품명에 용량·개수가 적힌 것만 골라 ${p0.label}당 가격으로 나눴어요.</li>
@@ -188,6 +214,19 @@ writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `<url><loc>${u}</loc><lastmod>${iso}</lastmod><changefreq>daily</changefreq></url>`).join("\n")}
 </urlset>
+`);
+writeFileSync(join(OUT, "llms.txt"), `# 어디싸지
+> 쿠팡 인기 생필품을 1매·10m·100ml·100g 같은 단위 가격으로 다시 계산해 품목별로 줄 세운 사이트. 가격은 하루 여러 번 다시 확인한다. 쿠팡 파트너스 링크를 쓴다.
+
+- 단위 가격 = 판매가 ÷ 상품명에 적힌 총용량·총개수. 용량이 애매하거나 가격이 튀는 상품은 자동으로 뺀다.
+- 각 페이지 첫 문단에 그 품목의 현재 1위와 단위 가격, 확인 시각이 있다.
+
+## 품목별 단위 가격 순위
+${groups.map((g) => `- [${title(g)} ${per(g.unit, g.items[0].unit_price).label}당 순위](${SITE}p/${encodeURIComponent(slug(g))}/): 1위 ${g.items[0].brand ?? g.items[0].name.split(/[ ,]/)[0]} ${per(g.unit, g.items[0].unit_price).label}당 ${won(per(g.unit, g.items[0].unit_price).v)}`).join("\n")}
+
+## 기타
+- [오늘의 품목별 최저가 전체](${SITE})
+- [어디싸지 앱 (구글 플레이)](${APP_URL})
 `);
 writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
 
