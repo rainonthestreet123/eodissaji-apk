@@ -33,13 +33,14 @@ const SPEC = [
 ];
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const per = (unit, up) => {
+// ref: 비교 기준 단위가(보통 1위). 같은 목록 안에선 1매/10매 기준이 섞이지 않게 기준 상품으로 한 번만 정한다
+const per = (unit, up, ref = up) => {
   const base = { m: [10, "10m"], kg: [0.1, "100g"], L: [0.1, "100ml"], 매: [1, "1매"], 개: [1, "1개"], 롤: [1, "1롤"], 봉: [1, "1봉"] }[unit] ?? [1, "1" + unit];
   let [mul, label] = base;
-  if (unit === "매" && Number(up) < 1) { mul = 10; label = "10매"; }
+  if (unit === "매" && Number(ref) < 1) { mul = 10; label = "10매"; }
   return { v: Number(up) * mul, label };
 };
-const won = (v) => (v < 10 ? v.toFixed(1) : Math.round(v).toLocaleString("ko-KR")) + "원";
+const won = (v) => (v < 100 && Math.round(v * 10) % 10 ? v.toFixed(1) : Math.round(v).toLocaleString("ko-KR")) + "원";
 const slug = (g) => (g.spec ?? g.keyword + (g.variant ? " " + g.variant : "")).trim().replace(/\s+/g, "-");
 // 받침 있으면 '은', 없으면 '는'
 const eunNeun = (w) => { const c = w.charCodeAt(w.length - 1); return c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 ? "은" : "는"; };
@@ -98,14 +99,14 @@ var src=u==="threads"?"threads":"web",utm=u?(u+(m?"/"+m:"")):null,ref=document.r
 var send=function(o){o.src=src;o.page=decodeURIComponent(location.pathname).slice(0,120);o.utm=utm;o.ref=ref;
 navigator.sendBeacon&&navigator.sendBeacon("${API}/ev",JSON.stringify(o))};send({kind:"view"});
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;
-if(a.rel&&a.rel.indexOf("sponsored")>=0)send({kind:"click",product_id:Number(a.dataset.pid)||null});
-else if(a.classList.contains("get"))send({kind:"click",ref:"app"})},true)}catch(_){}})()</script>`;
+if(a.rel&&a.rel.indexOf("sponsored")>=0)send({kind:"click",target:"coupang",product_id:Number(a.dataset.pid)||null});
+else if(a.classList.contains("get"))send({kind:"click",target:"app"})},true)}catch(_){}})()</script>`;
 const FOOT = `<footer class="wrap"><p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 <p>가격은 수집 시점 기준이며 쿠팡에서 바뀔 수 있어요. 구매 전 쿠팡 화면의 옵션과 가격을 확인해 주세요.</p>
 <p>그림: Microsoft Fluent Emoji (MIT License) · 리파이너리</p></footer>${DOCK}${TRACK}</body></html>`;
 
 function page(g, groups) {
-  const p0 = per(g.unit, g.items[0].unit_price);
+  const p0 = per(g.unit, g.items[0].unit_price, g.items[0].unit_price);
   const reco = RECO.has(g.keyword) && !g.spec;
   const t = reco
     ? `${title(g)} 추천 · 대용량 가성비 순위 (${p0.label}당, ${today}) | 어디싸지`
@@ -115,7 +116,7 @@ function page(g, groups) {
   const d = `${checked} 기준 쿠팡 인기 ${title(g)} ${g.compared}개를 ${p0.label}당 가격으로 비교했어요. 1위 ${g.items[0].name} ${p0.label}당 ${won(p0.v)}.`;
   const path = `p/${encodeURIComponent(slug(g))}/`;
   const list = g.items.map((r, i) => {
-    const p = per(g.unit, r.unit_price);
+    const p = per(g.unit, r.unit_price, g.items[0].unit_price);
     return `<li class="it"><span class="rk">${i + 1}</span>
 <a href="${esc(r.affiliate_url)}" data-pid="${r.product_id}" target="_blank" rel="sponsored nofollow noopener"><img class="th" src="${esc(r.image_url)}" alt="${esc(r.name)}" loading="lazy" referrerpolicy="no-referrer"></a>
 <div><p class="nm"><a href="${esc(r.affiliate_url)}" data-pid="${r.product_id}" target="_blank" rel="sponsored nofollow noopener" style="color:inherit;text-decoration:none">${r.brand ? `<span class="br">${esc(r.brand)}</span> ` : ""}${esc(cleanName(r.name))}</a></p>
@@ -126,10 +127,10 @@ function page(g, groups) {
     .map((x) => `<a href="${SITE}p/${encodeURIComponent(slug(x))}/">${esc(title(x))}</a>`).join("");
   const ld = { "@context": "https://schema.org", "@type": "ItemList", name: `${title(g)} ${p0.label}당 최저가`,
     itemListElement: g.items.map((r, i) => ({ "@type": "ListItem", position: i + 1, name: r.name })) };
-  const second = g.items[1] ? per(g.unit, g.items[1].unit_price) : null;
-  const last = per(g.unit, g.items[g.items.length - 1].unit_price);
+  const second = g.items[1] ? per(g.unit, g.items[1].unit_price, g.items[0].unit_price) : null;
+  const last = per(g.unit, g.items[g.items.length - 1].unit_price, g.items[0].unit_price);
   // 차이가 150%를 넘으면 퍼센트 대신 말로만 (큰 숫자는 과장처럼 보이고, 규격이 섞였을 때 틀리기 쉽다)
-  const gapPct = Math.round((last.v / p0.v - 1) * 100);
+  const gapPct = Math.round((Number(g.items[g.items.length - 1].unit_price) / Number(g.items[0].unit_price) - 1) * 100);
   const gap = g.items.length > 1
     ? gapPct > 150
       ? `같은 ${title(g)}여도 ${p0.label}당 가격 차이가 커요. ${g.items.length}위는 ${won(last.v)}이에요.`

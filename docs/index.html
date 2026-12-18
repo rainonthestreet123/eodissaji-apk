@@ -166,14 +166,15 @@ const SYN = { 휴지: '화장지', 두루마리: '화장지', 키친타월: '키
 let rows = [], grp = '', q = '';
 
 // 쿠팡 화면과 같은 기준 단위로 보여준다 (10m당, 100ml당, 100g당)
-function per(r) {
+// ref: 비교 기준 단위가. 대체 브랜드 차액은 카드 상품과 같은 기준(1매/10매)으로 계산
+function per(r, ref = r.unit_price) {
   const up = Number(r.unit_price);
   const base = { m: [10, '10m'], kg: [0.1, '100g'], L: [0.1, '100ml'], 매: [1, '1매'], 개: [1, '1개'], 롤: [1, '1롤'], 봉: [1, '1봉'] }[r.unit] ?? [1, '1' + r.unit];
   let [mul, label] = base;
-  if (r.unit === '매' && up < 1) { mul = 10; label = '10매'; }
+  if (r.unit === '매' && Number(ref) < 1) { mul = 10; label = '10매'; }
   return { v: up * mul, label };
 }
-const won = (v) => (v < 10 ? v.toFixed(1) : Math.round(v).toLocaleString('ko-KR')) + '원';
+const won = (v) => (v < 100 && Math.round(v * 10) % 10 ? v.toFixed(1) : Math.round(v).toLocaleString('ko-KR')) + '원';
 function ago(iso) {
   const h = Math.max(0, Math.round((Date.now() - new Date(iso)) / 36e5));
   return h < 1 ? '방금' : h < 24 ? `${h}시간 전` : `${Math.round(h / 24)}일 전`;
@@ -191,10 +192,12 @@ function card(r) {
   const p = per(r);
   const slug = (r.keyword + (r.variant ? ' ' + r.variant : '')).trim().replace(/\s+/g, '-');
   const title = r.keyword + (r.variant ? ` · ${r.variant}` : '');
-  const facts = [`쿠팡 인기 ${r.compared}개 중 최저`, r.is_rocket ? '로켓배송' : null, `${ago(r.collected_at)} 확인`].filter(Boolean).join(' · ');
+  // 진짜 1위일 때만 '최저'. 아는 브랜드를 대신 보여줄 땐 최저보다 몇 % 비싼지 그대로 말한다
+  const rank = r.is_cheapest === false ? `아는 브랜드 추천 · 최저보다 ${r.cheapest_pct}% 높음` : `쿠팡 인기 ${r.compared}개 중 최저`;
+  const facts = [rank, r.is_rocket ? '로켓배송' : null, `${ago(r.collected_at)} 확인`].filter(Boolean).join(' · ');
   let alt = '';
   if (r.alt && r.alt.pct > 0 && r.alt.pct <= 100) {
-    const ap = per({ unit: r.unit, unit_price: r.alt.unit_price });
+    const ap = per({ unit: r.unit, unit_price: r.alt.unit_price }, r.unit_price);
     alt = `<p class="alt">아는 브랜드 <b>${esc(r.alt.brand)}</b>${ro(r.alt.brand)} 사면 ${ap.label}당 ${won(ap.v - p.v)} 더 (${r.alt.pct}%)</p>`;
   }
   return `<article class="card">
@@ -251,7 +254,7 @@ var src=u==="threads"?"threads":"web",utm=u?(u+(m?"/"+m:"")):null,ref=document.r
 var send=function(o){o.src=src;o.page=decodeURIComponent(location.pathname).slice(0,120);o.utm=utm;o.ref=ref;
 navigator.sendBeacon&&navigator.sendBeacon("https://cusemssoqicnpifefrxg.supabase.co/functions/v1/eodissaji-api/ev",JSON.stringify(o))};send({kind:"view"});
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;
-if(a.rel&&a.rel.indexOf("sponsored")>=0)send({kind:"click",product_id:Number(a.dataset.pid)||null});
-else if(a.classList.contains("get"))send({kind:"click",ref:"app"})},true)}catch(_){}})()</script>
+if(a.rel&&a.rel.indexOf("sponsored")>=0)send({kind:"click",target:"coupang",product_id:Number(a.dataset.pid)||null});
+else if(a.classList.contains("get"))send({kind:"click",target:"app"})},true)}catch(_){}})()</script>
 </body>
 </html>

@@ -76,5 +76,5 @@ var src=u==="threads"?"threads":"web",utm=u?(u+(m?"/"+m:"")):null,ref=document.r
 var send=function(o){o.src=src;o.page=decodeURIComponent(location.pathname).slice(0,120);o.utm=utm;o.ref=ref;
 navigator.sendBeacon&&navigator.sendBeacon("https://cusemssoqicnpifefrxg.supabase.co/functions/v1/eodissaji-api/ev",JSON.stringify(o))};send({kind:"view"});
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;
-if(a.rel&&a.rel.indexOf("sponsored")>=0)send({kind:"click",product_id:Number(a.dataset.pid)||null});
-else if(a.classList.contains("get"))send({kind:"click",ref:"app"})},true)}catch(_){}})()</script></body></html>
+if(a.rel&&a.rel.indexOf("sponsored")>=0)send({kind:"click",target:"coupang",product_id:Number(a.dataset.pid)||null});
+else if(a.classList.contains("get"))send({kind:"click",target:"app"})},true)}catch(_){}})()</script></body></html>
