@@ -103,10 +103,19 @@ const IOS = `<script>if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.do
 const GET = APP_URL ? `<a class="get" href="${appLink("header")}" rel="noopener">앱 받기</a>` : "";
 const DOCK = APP_URL ? `<div class="dock"><div class="wrap"><p>다 떨어질 때쯤, 쌀 때만 알려드려요</p><a class="get" href="${appLink("dock")}" rel="noopener">앱 받기</a></div></div>` : "";
 
-const HEAD = (t, d, path) => `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+// 카톡·스레드 등 링크 미리보기 카드(1200×630). 품목별 사진(카테고리 연출 이미지, 실제 판매 상품 아님)이 있으면 그것, 없으면 기본 카드
+// '가격 확인 중' 페이지는 순위 약속이 없는 holding 카드
+const OG = new Map([["물티슈", "wipes.jpg"], ["물티슈-캡형", "wipes.jpg"], ["물티슈-대용량", "wipes.jpg"], ["아기-물티슈", "wipes.jpg"],
+  ["화장지", "toilet.jpg"], ["휴지-30롤", "toilet.jpg"], ["3겹-화장지", "toilet.jpg"],
+  ["세탁세제", "detergent.jpg"],
+  ["생수", "water.jpg"], ["생수-2L", "water.jpg"], ["생수-500ml", "water.jpg"]]);
+const ogOf = (path, holding = false) => holding ? "holding.jpg" : OG.get(decodeURIComponent(path.replace(/^p\//, "").replace(/\/$/, ""))) ?? "default.jpg";
+const OG_ALT = { "wipes.jpg": "어디싸지 물티슈 1장당 가격 비교 카드 (물티슈 사진은 카테고리 연출 이미지)", "default.jpg": "어디싸지 생필품 개당 가격 비교 카드", "holding.jpg": "어디싸지 가격 확인 중 안내 카드", "toilet.jpg": "어디싸지 휴지 길이당 가격 비교 카드 (휴지 사진은 카테고리 연출 이미지)", "detergent.jpg": "어디싸지 세탁세제 용량당 가격 비교 카드 (세제 사진은 카테고리 연출 이미지)", "water.jpg": "어디싸지 생수 용량당 가격 비교 카드 (생수 사진은 카테고리 연출 이미지)" };
+const HEAD = (t, d, path, holding = false) => `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(t)}</title>
 <meta name="description" content="${esc(d)}"><link rel="canonical" href="${SITE}${path}">
 <meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(d)}"><meta property="og:type" content="article">
+<meta property="og:image" content="${SITE}og/${ogOf(path, holding)}"><meta property="og:image:alt" content="${esc(OG_ALT[ogOf(path, holding)])}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14161A"><link rel="icon" href="${SITE}logo-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
@@ -271,8 +280,8 @@ for (const [sl, k] of Object.entries(KNOWN.pages)) {
   known[sl] = { ...k, live: false };
   holding.push(sl);
   const path = `p/${encodeURIComponent(sl)}/`;
-  const t = `${k.title} 가격 비교 · 어디싸지`;
-  const html = `${HEAD(t, `${k.title} 단위가 비교 페이지예요. 지금은 검증된 상품이 모자라 가격을 다시 확인하고 있어요.`, path).replace("<head><meta charset=\"utf-8\">", "<head><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex,follow\">")}
+  const t = `${k.title} 가격 확인 중 · 어디싸지`;
+  const html = `${HEAD(t, `${k.title} 단위가 비교 페이지예요. 지금은 검증된 상품이 모자라 가격을 다시 확인하고 있어요.`, path, true).replace("<head><meta charset=\"utf-8\">", "<head><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex,follow\">")}
 <header><div class="wrap"><div class="brandrow"><a class="brand" href="${SITE}"><img src="${SITE}logo-mark.png" alt="" style="border-radius:22%"><span class="word">어디싸지</span></a>${GET}</div>
 <h1>${esc(k.title)} 가격 확인 중</h1><p class="lede">${iso} 기준 · 하루 여러 번 갱신</p></div></header>
 <main class="wrap">
