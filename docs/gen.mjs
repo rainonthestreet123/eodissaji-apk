@@ -219,14 +219,75 @@ for (const sp of SPEC) {
 }
 for (const g of groups) g.items = g.items.slice(0, 10);
 
+// 한 번 연 품목 페이지는 데이터가 잠깐 모자라도 주소를 지운다(404→홈)가 아니라 '가격 확인 중'으로 남긴다.
+// 검색엔진이 주소가 생겼다 사라졌다 하는 걸 보지 않게. 오래된 가격은 현재값처럼 보여주지 않는다(가격·순위 숨김, noindex, 사이트맵 제외).
+// 목록(p/manifest.json)은 직전 배포본을 KNOWN_FILE로 받아 이어 쓴다. 30일 넘게 안 나온 품목은 목록에서 뺀다.
+// manifest 형식: { _meta: { history: [{ date, live }] }, pages: { slug: { title, grp, lastSeen, live } } }
+// KNOWN_FILE이 없거나, 읽기·JSON·형식이 깨지면 배포하지 않는다(조용히 빈 목록으로 넘어가지 않는다)
+const fail = (msg) => { console.error("배포 중단: " + msg); process.exit(1); };
+const KNOWN = (() => {
+  const f = process.env.KNOWN_FILE;
+  if (!f) return { _meta: { history: [] }, pages: {} }; // 로컬 미리보기 등 명시적으로 목록 없이 돌릴 때만
+  if (!existsSync(f)) fail(`KNOWN_FILE 없음 (${f})`);
+  let m;
+  try { m = JSON.parse(readFileSync(f, "utf8")); } catch (e) { fail(`KNOWN_FILE JSON 오류: ${e.message}`); }
+  const isObj = (x) => x && typeof x === "object" && !Array.isArray(x);
+  const okDate = (d) => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && new Date(d + "T00:00:00Z").toISOString().slice(0, 10) === d;
+  const okCount = (n) => Number.isInteger(n) && n > 0;
+  if (!isObj(m) || !isObj(m._meta) || !Array.isArray(m._meta.history) || !isObj(m.pages)) fail("KNOWN_FILE 형식 오류(_meta.history 배열·pages 객체 필요)");
+  if (!m._meta.history.length || !Object.keys(m.pages).length) fail("KNOWN_FILE이 비어 있음(history·pages)");
+  for (const h of m._meta.history) if (!isObj(h) || !okDate(h.date) || !okCount(h.live)) fail(`KNOWN_FILE history 항목 오류: ${JSON.stringify(h)}`);
+  for (const [sl, k] of Object.entries(m.pages)) {
+    if (!sl || sl === "." || sl === ".." || /[\/\\\s\u0000-\u001f]/.test(sl) || !isObj(k) || typeof k.title !== "string" || !k.title || !okDate(k.lastSeen) || typeof k.live !== "boolean") fail(`KNOWN_FILE 항목 형식 오류: ${sl}`);
+  }
+  const liveN = Object.values(m.pages).filter((k) => k.live).length;
+  if (liveN !== m._meta.history.at(-1).live) fail(`KNOWN_FILE 불일치: pages live ${liveN} ≠ 마지막 history ${m._meta.history.at(-1).live}`);
+  return m;
+})();
+// 기준선 = 최근 7일 정상 회차 중 최대 live 품목 수. 비정상 회차는 기록하지 않으니(배포 중단) 기준선이 연속 급감으로 끌려 내려가지 않는다
+const DAY = 86400000;
+const hist = KNOWN._meta.history.filter((h) => Date.parse(iso) - Date.parse(h.date) <= 7 * DAY);
+const baseline = Math.max(0, ...hist.map((h) => h.live), Object.values(KNOWN.pages).filter((k) => k.live).length);
+if (process.env.KNOWN_FILE && !(Number.isFinite(baseline) && baseline > 0)) fail(`기준선 계산 오류: ${baseline}`);
+if (groups.length === 0) fail("ranking 품목 0개");
+// 30% 넘게 줄면 수집 장애로 본다. 정상적인 일시 부족(몇 개)은 '가격 확인 중'으로 처리
+if (baseline >= 20 && groups.length < baseline * 0.7) fail(`ranking 품목 ${groups.length}개 < 기준선 ${baseline}개의 70%`);
+const slugs = groups.map(slug);
+if (new Set(slugs).size !== slugs.length) fail("품목 주소(slug) 중복: " + slugs.filter((x, i) => slugs.indexOf(x) !== i).join(", "));
 const urls = [SITE];
+const known = {};
 for (const g of groups) {
   const { path, html } = page(g, groups);
   const dir = join(OUT, "p", slug(g));
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "index.html"), html);
   urls.push(SITE + path);
+  known[slug(g)] = { title: title(g), grp: g.grp ?? null, lastSeen: iso, live: true };
 }
+const holding = [];
+for (const [sl, k] of Object.entries(KNOWN.pages)) {
+  if (known[sl] || !k?.lastSeen) continue;
+  if (Date.parse(iso) - Date.parse(k.lastSeen) > 30 * DAY) continue; // 한 달 넘게 안 나온 품목은 정리(404)
+  known[sl] = { ...k, live: false };
+  holding.push(sl);
+  const path = `p/${encodeURIComponent(sl)}/`;
+  const t = `${k.title} 가격 비교 · 어디싸지`;
+  const html = `${HEAD(t, `${k.title} 단위가 비교 페이지예요. 지금은 검증된 상품이 모자라 가격을 다시 확인하고 있어요.`, path).replace("<head><meta charset=\"utf-8\">", "<head><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex,follow\">")}
+<header><div class="wrap"><div class="brandrow"><a class="brand" href="${SITE}"><img src="${SITE}logo-mark.png" alt="" style="border-radius:22%"><span class="word">어디싸지</span></a>${GET}</div>
+<h1>${esc(k.title)} 가격 확인 중</h1><p class="lede">${iso} 기준 · 하루 여러 번 갱신</p></div></header>
+<main class="wrap">
+<p class="sum">지금은 같은 단위로 비교할 만큼 검증된 ${esc(k.title)} 상품이 모자라서, 가격과 순위를 잠시 숨겼어요. 다음 갱신 때 다시 확인해요.</p>
+<p class="note">예전 가격을 지금 가격처럼 보여주지 않으려고 비워 뒀어요.</p>
+${appBox("box")}
+<h2>전체 품목</h2><div class="rel"><a href="${SITE}">오늘의 품목별 최저가 전체 보기</a></div>
+<style>body{padding-bottom:0}</style></main>${FOOT("")}`;
+  const dir = join(OUT, "p", sl);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "index.html"), html);
+}
+mkdirSync(join(OUT, "p"), { recursive: true });
+writeFileSync(join(OUT, "p", "manifest.json"), JSON.stringify({ _meta: { history: [...hist, { date: iso, live: groups.length }] /* 최근 7일 전부(2시간마다 ≈ 84개) */ }, pages: known }, null, 1));
+console.log(`pages live ${groups.length}, holding ${holding.length}${holding.length ? " (" + holding.join(", ") + ")" : ""}`);
 writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `<url><loc>${u}</loc><lastmod>${iso}</lastmod><changefreq>daily</changefreq></url>`).join("\n")}
