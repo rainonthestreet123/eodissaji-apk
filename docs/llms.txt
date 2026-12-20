@@ -57,9 +57,11 @@
 - [쓰레기봉투 30L 1매당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%93%B0%EB%A0%88%EA%B8%B0%EB%B4%89%ED%88%AC-30L/): 1위 휴지통전용비닐 1매당 88원
 - [쓰레기봉투 40L 1매당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%93%B0%EB%A0%88%EA%B8%B0%EB%B4%89%ED%88%AC-40L/): 1위 에스디 1매당 55원
 - [위생장갑 1개당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%9C%84%EC%83%9D%EC%9E%A5%EA%B0%91/): 1위 EZn이지엔 1개당 16.7원
+- [이쑤시개 1개당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%9D%B4%EC%91%A4%EC%8B%9C%EA%B0%9C/): 1위 잇몸이 1개당 13.3원
 - [일회용 비닐봉투 1매당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%9D%BC%ED%9A%8C%EC%9A%A9-%EB%B9%84%EB%8B%90%EB%B4%89%ED%88%AC/): 1위 크린랩 1매당 14.2원
 - [일회용 빨대 1개당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%9D%BC%ED%9A%8C%EC%9A%A9-%EB%B9%A8%EB%8C%80/): 1위 제이디팩 1개당 15원
-- [일회용 숟가락 1개당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%9D%BC%ED%9A%8C%EC%9A%A9-%EC%88%9F%EA%B0%80%EB%9D%BD/): 1위 고급 1개당 44원
+- [일회용 숟가락 1개당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%9D%BC%ED%9A%8C%EC%9A%A9-%EC%88%9F%EA%B0%80%EB%9D%BD/): 1위 원바이 1개당 25.4원
+- [일회용 행주 1개당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%9D%BC%ED%9A%8C%EC%9A%A9-%ED%96%89%EC%A3%BC/): 1위 크린라이프 1개당 89.4원
 - [정전기 청소포 1매당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%A0%95%EC%A0%84%EA%B8%B0-%EC%B2%AD%EC%86%8C%ED%8F%AC/): 1위 코멧 1매당 26.4원
 - [제습제 100g당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%A0%9C%EC%8A%B5%EC%A0%9C/): 1위 한수위 100g당 264원
 - [종이컵 1개당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%A2%85%EC%9D%B4%EC%BB%B5/): 1위 새로한 1개당 9.8원
@@ -70,7 +72,7 @@
 - [계란 특란 1개당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EA%B3%84%EB%9E%80-%ED%8A%B9%EB%9E%80/): 1위 무항생제 1개당 315원
 - [김 100g당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EA%B9%80/): 1위 소문난삼부자 100g당 5,849원
 - [두유 100ml당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EB%91%90%EC%9C%A0/): 1위 그레인랩 100ml당 187원
-- [라면 1봉당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EB%9D%BC%EB%A9%B4/): 1위 오뚜기 1봉당 701원
+- [라면 1봉당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EB%9D%BC%EB%A9%B4/): 1위 농심 1봉당 1,344원
 - [소금 100g당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%86%8C%EA%B8%88/): 1위 [소금] 100g당 155원
 - [식용유 100ml당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%8B%9D%EC%9A%A9%EC%9C%A0/): 1위 요리스케치 100ml당 283원
 - [쌀 100g당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EC%8C%80/): 1위 집밥 100g당 279원
@@ -84,11 +86,12 @@
 - [강아지 간식 100g당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EA%B0%95%EC%95%84%EC%A7%80-%EA%B0%84%EC%8B%9D/): 1위 꼬리치는강아지 100g당 1,050원
 - [강아지 기저귀 남아용 1매당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EA%B0%95%EC%95%84%EC%A7%80-%EA%B8%B0%EC%A0%80%EA%B7%80-%EB%82%A8%EC%95%84%EC%9A%A9/): 1위 비비독 1매당 198원
 - [강아지 껌 100g당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EA%B0%95%EC%95%84%EC%A7%80-%EA%BB%8C/): 1위 뽀시래기 100g당 2,867원
-- [강아지 배변패드 1매당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EA%B0%95%EC%95%84%EC%A7%80-%EB%B0%B0%EB%B3%80%ED%8C%A8%EB%93%9C/): 1위 벨버드 1매당 183원
+- [강아지 배변패드 1매당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EA%B0%95%EC%95%84%EC%A7%80-%EB%B0%B0%EB%B3%80%ED%8C%A8%EB%93%9C/): 1위 오똑이 1매당 155원
 - [강아지 배변패드 대형 1매당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EA%B0%95%EC%95%84%EC%A7%80-%EB%B0%B0%EB%B3%80%ED%8C%A8%EB%93%9C-%EB%8C%80%ED%98%95/): 1위 CNL 1매당 150원
 - [강아지 배변패드 소형 1매당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EA%B0%95%EC%95%84%EC%A7%80-%EB%B0%B0%EB%B3%80%ED%8C%A8%EB%93%9C-%EC%86%8C%ED%98%95/): 1위 위아독 1매당 202원
 - [강아지 배변패드 중형 1매당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EA%B0%95%EC%95%84%EC%A7%80-%EB%B0%B0%EB%B3%80%ED%8C%A8%EB%93%9C-%EC%A4%91%ED%98%95/): 1위 라이프솔루션 1매당 149원
 - [강아지 배변패드 초대형 1매당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EA%B0%95%EC%95%84%EC%A7%80-%EB%B0%B0%EB%B3%80%ED%8C%A8%EB%93%9C-%EC%B4%88%EB%8C%80%ED%98%95/): 1위 초대형애견패드 1매당 166원
+- [강아지 배변패드 특대형 1매당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EA%B0%95%EC%95%84%EC%A7%80-%EB%B0%B0%EB%B3%80%ED%8C%A8%EB%93%9C-%ED%8A%B9%EB%8C%80%ED%98%95/): 1위 펫케어 1매당 270원
 - [강아지 사료 100g당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EA%B0%95%EC%95%84%EC%A7%80-%EC%82%AC%EB%A3%8C/): 1위 럭셔리발란스 100g당 867원
 - [강아지 샴푸 100ml당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EA%B0%95%EC%95%84%EC%A7%80-%EC%83%B4%ED%91%B8/): 1위 포켄스 100ml당 1,236원
 - [고양이 두부모래 100g당 순위](https://rainonthestreet123.github.io/eodissaji-apk/p/%EA%B3%A0%EC%96%91%EC%9D%B4-%EB%91%90%EB%B6%80%EB%AA%A8%EB%9E%98/): 1위 큐트캣 100g당 214원

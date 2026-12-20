@@ -85,6 +85,7 @@ li.it:first-child{border:2px solid var(--stickerEdge);padding:14px 12px}li.it:fi
 .go:active{opacity:.85}.go:focus-visible,.get:focus-visible,.rel a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 li.it:first-child .go{background:var(--ink);color:#fff}.nm{font-size:14px;color:var(--ink)}.up{font-size:16px}
 .note{color:var(--sub);font-size:12.5px;margin:-6px 0 12px}.faq{margin:0}.faq dt{font-weight:700;font-size:15px;margin-top:12px}.faq dd{margin:4px 0 0;color:var(--sub);font-size:14.5px;line-height:1.6}
+.sharerow{margin:4px 0 16px}.share{width:100%;min-height:44px;font:inherit;font-size:15px;font-weight:700;border:1px solid var(--ink);border-radius:12px;background:var(--tag);color:var(--ink);cursor:pointer}.share:focus-visible{outline:2px solid var(--ink);outline-offset:2px}.sharemsg{margin:6px 0 0;font-size:13px;color:var(--sub);min-height:0}.sharemsg:empty{display:none}.sharebox{width:100%;margin-top:8px;font:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--tag);color:var(--ink);resize:none;box-sizing:border-box}
 .box{background:var(--tag);border:1px solid var(--rule);border-radius:16px;padding:14px 16px;margin:16px 0;font-size:15px}.box .go{margin-top:10px}
 ::selection{background:var(--sticker);color:var(--ink)}
 h2{font-size:17px;margin:26px 0 8px}.how{color:var(--ink2);font-size:14px}.how li{margin-bottom:4px}
@@ -121,6 +122,12 @@ const HEAD = (t, d, path, holding = false) => `<!DOCTYPE html><html lang="ko"><h
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
 <style>${CSS}${APP_URL ? GETCSS : ""}</style>${IOS}</head><body>`;
 // 방문·쿠팡 이동 기록: 링크는 그대로 두고 비콘만 보낸다(IP·브라우저 정보 저장 안 함). 토론 3라운드 '측정 먼저'
+// 가격표 공유 버튼: 기본 공유창(카톡 등) → 안 되면 링크 복사. 받는 사람 링크엔 share UTM만 붙인다
+const shareBtn = (path, name, label) => {
+  const url = `${SITE}${path}?utm_source=share&utm_medium=messaging&utm_campaign=family_compare`;
+  const text = `우리 ${name} 살 때 ${label}당 가격 비교해 보자! 팩 가격만 보면 헷갈리더라.`;
+  return `<div class="sharerow"><button type="button" class="share" data-url="${esc(url)}" data-text="${esc(text)}">가격표 가족에게 공유하기</button><p class="sharemsg" role="status" aria-live="polite"></p></div>`;
+};
 const TRACK = `<script>(function(){try{var q=new URLSearchParams(location.search),u=q.get("utm_source"),m=q.get("utm_medium");
 var cp=q.get("utm_campaign"),ct=q.get("utm_content");var src=u==="threads"?"threads":"web",utm=u?[u,m,cp,ct].filter(Boolean).join("/"):null,ref=document.referrer?new URL(document.referrer).hostname:null;
 var send=function(o){o.src=src;o.page=decodeURIComponent(location.pathname).slice(0,120);o.utm=utm;o.ref=ref;
@@ -131,7 +138,12 @@ var n=new URLSearchParams();n.set("utm_source",sv);if(mv)n.set("utm_medium",mv);
 h.searchParams.set("referrer",n.toString());a.href=h.toString()}catch(_){}})}}
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;
 if(a.rel&&a.rel.indexOf("sponsored")>=0)send({kind:"click",target:"coupang",product_id:Number(a.dataset.pid)||null});
-else if(a.classList.contains("get")||a.hasAttribute("data-app"))send({kind:"click",target:"app"})},true)}catch(_){}})()</script>`;
+else if(a.classList.contains("get")||a.hasAttribute("data-app"))send({kind:"click",target:"app"})},true);
+var sb=document.querySelector("button.share");if(sb){sb.addEventListener("click",function(){var url=sb.dataset.url,text=sb.dataset.text,msg=sb.nextElementSibling;
+var done=function(t){send({kind:"share",target:t});if(msg){msg.textContent=t==="copy"?"링크를 복사했어요. 카톡에 붙여 넣어 보내 주세요.":"";}};
+var v=text+" "+url,manual=function(){var f=sb.parentNode.querySelector("textarea.sharebox");if(!f){f=document.createElement("textarea");f.className="sharebox";f.readOnly=true;f.rows=3;f.setAttribute("aria-label","공유할 문구와 링크");f.value=v;sb.parentNode.appendChild(f)}if(msg)msg.textContent="자동 복사가 안 돼요. 아래 칸을 길게 눌러 복사해 주세요.";f.focus();f.select()};
+var copy=function(){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(function(){done("copy")},manual);else manual()};
+if(navigator.share)navigator.share({title:document.title,text:text,url:url}).then(function(){done("share")},function(e){if(!e||e.name!=="AbortError")copy()});else copy()})}}catch(_){}})()</script>`;
 const FOOT = (dock = DOCK) => `<footer class="wrap"><p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 <p>가격은 수집 시점 기준이며 쿠팡에서 바뀔 수 있어요. 구매 전 쿠팡 화면의 옵션과 가격을 확인해 주세요.</p>
 <p>그림: Microsoft Fluent Emoji (MIT License) · 리파이너리</p></footer>${dock}${TRACK}</body></html>`;
@@ -199,6 +211,7 @@ function page(g, groups) {
 <p class="sum">지금 ${p0.label}당 제일 싼 ${esc(title(g))}${eunNeun(title(g))} <b>${esc(g.items[0].brand ?? g.items[0].name.split(/[ ,]/)[0])} ${won(p0.v)}</b>이에요. ${esc(gap)}</p>
 <p class="note">1위 기준: ${atOf(g.items[0])} 확인 · 비교 ${g.compared}개 중 1위${totalOf(g.unit, g.items[0]) ? ` · 총 ${totalOf(g.unit, g.items[0])}` : ""} · ${Number(g.items[0].price).toLocaleString("ko-KR")}원 · 쿠팡 전체 최저가가 아니라 쿠팡 인기 상품 안에서의 순위예요</p>
 <p class="note">쿠팡 파트너스 활동으로 수수료를 받아요 · 가격·옵션은 쿠팡에서 다시 확인해 주세요</p>
+${shareBtn(path, title(g), p0.label)}
 <ol>${list}</ol>
 ${appBox("box")}
 ${faqHtml}

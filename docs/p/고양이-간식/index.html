@@ -22,6 +22,7 @@ li.it:first-child{border:2px solid var(--stickerEdge);padding:14px 12px}li.it:fi
 .go:active{opacity:.85}.go:focus-visible,.get:focus-visible,.rel a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 li.it:first-child .go{background:var(--ink);color:#fff}.nm{font-size:14px;color:var(--ink)}.up{font-size:16px}
 .note{color:var(--sub);font-size:12.5px;margin:-6px 0 12px}.faq{margin:0}.faq dt{font-weight:700;font-size:15px;margin-top:12px}.faq dd{margin:4px 0 0;color:var(--sub);font-size:14.5px;line-height:1.6}
+.sharerow{margin:4px 0 16px}.share{width:100%;min-height:44px;font:inherit;font-size:15px;font-weight:700;border:1px solid var(--ink);border-radius:12px;background:var(--tag);color:var(--ink);cursor:pointer}.share:focus-visible{outline:2px solid var(--ink);outline-offset:2px}.sharemsg{margin:6px 0 0;font-size:13px;color:var(--sub);min-height:0}.sharemsg:empty{display:none}.sharebox{width:100%;margin-top:8px;font:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--tag);color:var(--ink);resize:none;box-sizing:border-box}
 .box{background:var(--tag);border:1px solid var(--rule);border-radius:16px;padding:14px 16px;margin:16px 0;font-size:15px}.box .go{margin-top:10px}
 ::selection{background:var(--sticker);color:var(--ink)}
 h2{font-size:17px;margin:26px 0 8px}.how{color:var(--ink2);font-size:14px}.how li{margin-bottom:4px}
@@ -52,4 +53,9 @@ var n=new URLSearchParams();n.set("utm_source",sv);if(mv)n.set("utm_medium",mv);
 h.searchParams.set("referrer",n.toString());a.href=h.toString()}catch(_){}})}}
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;
 if(a.rel&&a.rel.indexOf("sponsored")>=0)send({kind:"click",target:"coupang",product_id:Number(a.dataset.pid)||null});
-else if(a.classList.contains("get")||a.hasAttribute("data-app"))send({kind:"click",target:"app"})},true)}catch(_){}})()</script></body></html>
+else if(a.classList.contains("get")||a.hasAttribute("data-app"))send({kind:"click",target:"app"})},true);
+var sb=document.querySelector("button.share");if(sb){sb.addEventListener("click",function(){var url=sb.dataset.url,text=sb.dataset.text,msg=sb.nextElementSibling;
+var done=function(t){send({kind:"share",target:t});if(msg){msg.textContent=t==="copy"?"링크를 복사했어요. 카톡에 붙여 넣어 보내 주세요.":"";}};
+var v=text+" "+url,manual=function(){var f=sb.parentNode.querySelector("textarea.sharebox");if(!f){f=document.createElement("textarea");f.className="sharebox";f.readOnly=true;f.rows=3;f.setAttribute("aria-label","공유할 문구와 링크");f.value=v;sb.parentNode.appendChild(f)}if(msg)msg.textContent="자동 복사가 안 돼요. 아래 칸을 길게 눌러 복사해 주세요.";f.focus();f.select()};
+var copy=function(){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(function(){done("copy")},manual);else manual()};
+if(navigator.share)navigator.share({title:document.title,text:text,url:url}).then(function(){done("share")},function(e){if(!e||e.name!=="AbortError")copy()});else copy()})}}catch(_){}})()</script></body></html>
