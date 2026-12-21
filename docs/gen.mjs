@@ -218,7 +218,7 @@ ${faqHtml}
 <h2>이렇게 계산했어요</h2><ul class="how">
 ${reco ? `<li>광고·후기 대신 숫자로 골랐어요. 대용량일수록 싸다는 말이 맞는지, ${p0.label}당 가격으로 직접 비교했어요.</li>` : ""}
 <li>쿠팡 검색 상위(많이 팔리는) ${esc(g.keyword)} 중에서, 상품명에 용량·개수가 적힌 것만 골라 ${p0.label}당 가격으로 나눴어요.</li>
-<li>${g.variant ? `${esc(g.variant)}끼리만 비교했어요. ` : ""}증정품은 빼고, 1개·3개 같은 옵션은 단위가가 제일 싼 묶음 기준이에요.</li>
+<li>${g.variant ? `${esc(g.variant)}끼리만 비교했어요. ` : ""}증정품은 빼고, 1개·3개 같은 옵션은 단가가 제일 싼 묶음 기준이에요.</li>
 <li>개수가 애매하거나 가격이 들쭉날쭉한 상품은 자동으로 뺐어요.</li></ul>
 ${rel ? `<h2>${esc(g.grp)} 다른 품목</h2><div class="rel">${rel}</div>` : ""}
 <h2>전체 품목</h2><div class="rel"><a href="${SITE}">오늘의 품목별 최저가 전체 보기</a></div>
@@ -294,7 +294,7 @@ for (const [sl, k] of Object.entries(KNOWN.pages)) {
   holding.push(sl);
   const path = `p/${encodeURIComponent(sl)}/`;
   const t = `${k.title} 가격 확인 중 · 어디싸지`;
-  const html = `${HEAD(t, `${k.title} 단위가 비교 페이지예요. 지금은 검증된 상품이 모자라 가격을 다시 확인하고 있어요.`, path, true).replace("<head><meta charset=\"utf-8\">", "<head><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex,follow\">")}
+  const html = `${HEAD(t, `${k.title} 단가 비교 페이지예요. 지금은 검증된 상품이 모자라 가격을 다시 확인하고 있어요.`, path, true).replace("<head><meta charset=\"utf-8\">", "<head><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex,follow\">")}
 <header><div class="wrap"><div class="brandrow"><a class="brand" href="${SITE}"><img src="${SITE}logo-mark.png" alt="" style="border-radius:22%"><span class="word">어디싸지</span></a>${GET}</div>
 <h1>${esc(k.title)} 가격 확인 중</h1><p class="lede">${iso} 기준 · 하루 여러 번 갱신</p></div></header>
 <main class="wrap">
