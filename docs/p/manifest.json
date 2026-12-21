@@ -28,18 +28,16 @@
    {
     "date": "2026-12-21",
     "live": 105
+   },
+   {
+    "date": "2026-12-21",
+    "live": 107
    }
   ]
  },
  "pages": {
   "각티슈": {
    "title": "각티슈",
-   "grp": "휴지",
-   "lastSeen": "2026-12-21",
-   "live": true
-  },
-  "물에-녹는-물티슈": {
-   "title": "물에 녹는 물티슈",
    "grp": "휴지",
    "lastSeen": "2026-12-21",
    "live": true
@@ -88,6 +86,12 @@
   },
   "아기-물티슈": {
    "title": "아기 물티슈",
+   "grp": "육아·물티슈",
+   "lastSeen": "2026-12-21",
+   "live": true
+  },
+  "아기-세제": {
+   "title": "아기 세제",
    "grp": "육아·물티슈",
    "lastSeen": "2026-12-21",
    "live": true
@@ -176,6 +180,12 @@
    "lastSeen": "2026-12-21",
    "live": true
   },
+  "욕실세정제": {
+   "title": "욕실세정제",
+   "grp": "세제",
+   "lastSeen": "2026-12-21",
+   "live": true
+  },
   "주방세제": {
    "title": "주방세제",
    "grp": "세제",
@@ -244,6 +254,12 @@
   },
   "핸드워시": {
    "title": "핸드워시",
+   "grp": "욕실",
+   "lastSeen": "2026-12-21",
+   "live": true
+  },
+  "화장솜": {
+   "title": "화장솜",
    "grp": "욕실",
    "lastSeen": "2026-12-21",
    "live": true
@@ -662,6 +678,12 @@
    "lastSeen": "2026-12-21",
    "live": true
   },
+  "물에-녹는-물티슈": {
+   "title": "물에 녹는 물티슈",
+   "grp": "휴지",
+   "lastSeen": "2026-12-21",
+   "live": false
+  },
   "아기-샴푸": {
    "title": "아기 샴푸",
    "grp": "육아·물티슈",
@@ -758,18 +780,6 @@
    "lastSeen": "2026-12-16",
    "live": false
   },
-  "아기-세제": {
-   "title": "아기 세제",
-   "grp": null,
-   "lastSeen": "2026-12-17",
-   "live": false
-  },
-  "욕실세정제": {
-   "title": "욕실세정제",
-   "grp": null,
-   "lastSeen": "2026-12-19",
-   "live": false
-  },
   "지퍼백-중형": {
    "title": "지퍼백 중형",
    "grp": null,
@@ -792,12 +802,6 @@
    "title": "클렌징폼",
    "grp": null,
    "lastSeen": "2026-12-20",
-   "live": false
-  },
-  "화장솜": {
-   "title": "화장솜",
-   "grp": null,
-   "lastSeen": "2026-12-18",
    "live": false
   }
  }
