@@ -80,6 +80,10 @@
    {
     "date": "2026-12-25",
     "live": 101
+   },
+   {
+    "date": "2026-12-25",
+    "live": 102
    }
   ]
  },
@@ -288,12 +292,6 @@
    "lastSeen": "2026-12-25",
    "live": true
   },
-  "치약": {
-   "title": "치약",
-   "grp": "욕실",
-   "lastSeen": "2026-12-25",
-   "live": true
-  },
   "칫솔": {
    "title": "칫솔",
    "grp": "욕실",
@@ -308,6 +306,12 @@
   },
   "핸드워시": {
    "title": "핸드워시",
+   "grp": "욕실",
+   "lastSeen": "2026-12-25",
+   "live": true
+  },
+  "화장솜": {
+   "title": "화장솜",
    "grp": "욕실",
    "lastSeen": "2026-12-25",
    "live": true
@@ -480,6 +484,12 @@
    "lastSeen": "2026-12-25",
    "live": true
   },
+  "라면": {
+   "title": "라면",
+   "grp": "식품",
+   "lastSeen": "2026-12-25",
+   "live": true
+  },
   "설탕": {
    "title": "설탕",
    "grp": "식품",
@@ -594,8 +604,8 @@
    "lastSeen": "2026-12-25",
    "live": true
   },
-  "고양이-간식": {
-   "title": "고양이 간식",
+  "강아지-영양제": {
+   "title": "강아지 영양제",
    "grp": "반려",
    "lastSeen": "2026-12-25",
    "live": true
@@ -690,6 +700,18 @@
    "lastSeen": "2026-12-25",
    "live": true
   },
+  "치약": {
+   "title": "치약",
+   "grp": "욕실",
+   "lastSeen": "2026-12-25",
+   "live": false
+  },
+  "고양이-간식": {
+   "title": "고양이 간식",
+   "grp": "반려",
+   "lastSeen": "2026-12-25",
+   "live": false
+  },
   "쓰레기봉투-20L": {
    "title": "쓰레기봉투 20L",
    "grp": "주방·생활",
@@ -720,21 +742,9 @@
    "lastSeen": "2026-12-24",
    "live": false
   },
-  "화장솜": {
-   "title": "화장솜",
-   "grp": "욕실",
-   "lastSeen": "2026-12-24",
-   "live": false
-  },
   "나무젓가락": {
    "title": "나무젓가락",
    "grp": "주방·생활",
-   "lastSeen": "2026-12-24",
-   "live": false
-  },
-  "라면": {
-   "title": "라면",
-   "grp": "식품",
    "lastSeen": "2026-12-24",
    "live": false
   },
@@ -820,12 +830,6 @@
    "title": "강아지 기저귀 여아용",
    "grp": null,
    "lastSeen": "2026-12-18",
-   "live": false
-  },
-  "강아지-영양제": {
-   "title": "강아지 영양제",
-   "grp": null,
-   "lastSeen": "2026-12-17",
    "live": false
   },
   "린스": {
