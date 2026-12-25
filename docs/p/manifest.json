@@ -84,6 +84,10 @@
    {
     "date": "2026-12-25",
     "live": 102
+   },
+   {
+    "date": "2026-12-25",
+    "live": 102
    }
   ]
  },
@@ -292,26 +296,20 @@
    "lastSeen": "2026-12-25",
    "live": true
   },
+  "치약": {
+   "title": "치약",
+   "grp": "욕실",
+   "lastSeen": "2026-12-25",
+   "live": true
+  },
   "칫솔": {
    "title": "칫솔",
    "grp": "욕실",
    "lastSeen": "2026-12-25",
    "live": true
   },
-  "클렌징폼": {
-   "title": "클렌징폼",
-   "grp": "욕실",
-   "lastSeen": "2026-12-25",
-   "live": true
-  },
   "핸드워시": {
    "title": "핸드워시",
-   "grp": "욕실",
-   "lastSeen": "2026-12-25",
-   "live": true
-  },
-  "화장솜": {
-   "title": "화장솜",
    "grp": "욕실",
    "lastSeen": "2026-12-25",
    "live": true
@@ -330,6 +328,12 @@
   },
   "고무장갑": {
    "title": "고무장갑",
+   "grp": "주방·생활",
+   "lastSeen": "2026-12-25",
+   "live": true
+  },
+  "나무젓가락": {
+   "title": "나무젓가락",
    "grp": "주방·생활",
    "lastSeen": "2026-12-25",
    "live": true
@@ -472,12 +476,6 @@
    "lastSeen": "2026-12-25",
    "live": true
   },
-  "김": {
-   "title": "김",
-   "grp": "식품",
-   "lastSeen": "2026-12-25",
-   "live": true
-  },
   "두유": {
    "title": "두유",
    "grp": "식품",
@@ -502,6 +500,12 @@
    "lastSeen": "2026-12-25",
    "live": true
   },
+  "스팸": {
+   "title": "스팸",
+   "grp": "식품",
+   "lastSeen": "2026-12-25",
+   "live": true
+  },
   "식용유": {
    "title": "식용유",
    "grp": "식품",
@@ -510,6 +514,18 @@
   },
   "쌀": {
    "title": "쌀",
+   "grp": "식품",
+   "lastSeen": "2026-12-25",
+   "live": true
+  },
+  "올리브유": {
+   "title": "올리브유",
+   "grp": "식품",
+   "lastSeen": "2026-12-25",
+   "live": true
+  },
+  "원두": {
+   "title": "원두",
    "grp": "식품",
    "lastSeen": "2026-12-25",
    "live": true
@@ -526,14 +542,14 @@
    "lastSeen": "2026-12-25",
    "live": true
   },
-  "참치캔": {
-   "title": "참치캔",
+  "캡슐커피": {
+   "title": "캡슐커피",
    "grp": "식품",
    "lastSeen": "2026-12-25",
    "live": true
   },
-  "캡슐커피": {
-   "title": "캡슐커피",
+  "커피믹스": {
+   "title": "커피믹스",
    "grp": "식품",
    "lastSeen": "2026-12-25",
    "live": true
@@ -604,12 +620,6 @@
    "lastSeen": "2026-12-25",
    "live": true
   },
-  "강아지-영양제": {
-   "title": "강아지 영양제",
-   "grp": "반려",
-   "lastSeen": "2026-12-25",
-   "live": true
-  },
   "고양이-두부모래": {
    "title": "고양이 두부모래",
    "grp": "반려",
@@ -676,12 +686,6 @@
    "lastSeen": "2026-12-25",
    "live": true
   },
-  "삼다수": {
-   "title": "삼다수",
-   "grp": "주방·생활",
-   "lastSeen": "2026-12-25",
-   "live": true
-  },
   "물티슈-대용량": {
    "title": "물티슈 대용량",
    "grp": "육아·물티슈",
@@ -700,9 +704,39 @@
    "lastSeen": "2026-12-25",
    "live": true
   },
-  "치약": {
-   "title": "치약",
+  "클렌징폼": {
+   "title": "클렌징폼",
    "grp": "욕실",
+   "lastSeen": "2026-12-25",
+   "live": false
+  },
+  "화장솜": {
+   "title": "화장솜",
+   "grp": "욕실",
+   "lastSeen": "2026-12-25",
+   "live": false
+  },
+  "김": {
+   "title": "김",
+   "grp": "식품",
+   "lastSeen": "2026-12-25",
+   "live": false
+  },
+  "참치캔": {
+   "title": "참치캔",
+   "grp": "식품",
+   "lastSeen": "2026-12-25",
+   "live": false
+  },
+  "강아지-영양제": {
+   "title": "강아지 영양제",
+   "grp": "반려",
+   "lastSeen": "2026-12-25",
+   "live": false
+  },
+  "삼다수": {
+   "title": "삼다수",
+   "grp": "주방·생활",
    "lastSeen": "2026-12-25",
    "live": false
   },
@@ -718,18 +752,6 @@
    "lastSeen": "2026-12-24",
    "live": false
   },
-  "스팸": {
-   "title": "스팸",
-   "grp": "식품",
-   "lastSeen": "2026-12-24",
-   "live": false
-  },
-  "올리브유": {
-   "title": "올리브유",
-   "grp": "식품",
-   "lastSeen": "2026-12-24",
-   "live": false
-  },
   "강아지-배변패드-특대형": {
    "title": "강아지 배변패드 특대형",
    "grp": "반려",
@@ -739,18 +761,6 @@
   "아기-세제": {
    "title": "아기 세제",
    "grp": "육아·물티슈",
-   "lastSeen": "2026-12-24",
-   "live": false
-  },
-  "나무젓가락": {
-   "title": "나무젓가락",
-   "grp": "주방·생활",
-   "lastSeen": "2026-12-24",
-   "live": false
-  },
-  "원두": {
-   "title": "원두",
-   "grp": "식품",
    "lastSeen": "2026-12-24",
    "live": false
   },
@@ -848,12 +858,6 @@
    "title": "지퍼백 혼합",
    "grp": null,
    "lastSeen": "2026-12-15",
-   "live": false
-  },
-  "커피믹스": {
-   "title": "커피믹스",
-   "grp": null,
-   "lastSeen": "2026-12-19",
    "live": false
   }
  }
